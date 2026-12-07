@@ -53,10 +53,9 @@ h3{font-size:19px;font-weight:700}
 .bar{position:sticky;top:0;z-index:20;background:var(--paper)}
 .bar .row{display:flex;align-items:center;gap:10px;min-height:58px}
 .brand{text-decoration:none;color:var(--ink);flex:1}
-/* the logo: election.watch by Plus. The dot is the one red pen mark; "by Plus" carries the Plus mark */
+/* the logo: election.watch by Plus, text only (the woven square mark was dropped on 7 Dec 2026). The dot is the one red pen mark; "by Plus" carries the Plus mark */
 .ew{display:flex;align-items:center;gap:9px}
 .ew .wm{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.ew .mk{width:32px;height:32px;flex:none}footer .ew .mk{width:46px;height:46px}
 .ew b{font-family:var(--display);font-stretch:108%;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.015em;white-space:nowrap}
 .ew b i{font-style:normal;color:var(--signal)}
 .ew .by{display:flex;align-items:center;gap:4px;font-size:12.5px;line-height:1;color:var(--muted);font-weight:700}
@@ -286,8 +285,8 @@ footer h2{color:var(--paper)}
 footer .wa{margin-top:16px}
 
 @media(max-width:600px){
-  .bar .row{gap:7px}.bar .ew b{font-size:17.5px}.bar .ew .mk{width:26px;height:26px}.bar .ew{gap:7px}.bar .ew .by{font-size:11.5px}
-  .bar .wa .lbl{display:none}.bar .wa{padding:0 12px}
+  .bar .row{gap:7px}.bar .ew b{font-size:17.5px}.bar .ew{gap:7px}.bar .ew .by{font-size:11.5px}
+  .bar .wa{padding:0 12px}
 .wa{white-space:normal;text-align:left;padding:8px 14px}
   .cty{font-size:14px;max-width:140px;padding-right:24px;padding-left:8px}
   .ctx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctx div:last-child:nth-child(odd){grid-column:1/-1}
@@ -301,13 +300,11 @@ footer .wa{margin-top:16px}
 [hidden]{display:none!important}
 .search{margin:4px 0 8px}
 .search input{appearance:none;-webkit-appearance:none}
-.bar .wa .lbl-s{display:none}
 .mine{display:grid;gap:8px;margin-top:8px}
 .mine .tk button{margin-top:6px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font-size:13.5px}
 #claimFb:empty{display:none}
 #candNone .btn{margin-top:8px}
-@media(max-width:600px){.bar .wa .lbl-s{display:inline}}
-@media(max-width:740px){.bar .wa .lbl{display:none}.bar .wa .lbl-s{display:inline}.bar .wa{padding:0 12px}}
+@media(max-width:740px){.bar .wa{padding:0 12px}}
 .wl{display:grid;gap:10px;margin-top:12px}
 .wl div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .wl b{flex-basis:100%;font-size:15px}
@@ -337,11 +334,11 @@ footer .wa{margin-top:16px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M10 9.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.3"/><path d="M12 14.6v.1"/></symbol><symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M8.5 11V4h7v7"/><path d="M10.5 7.4l1.2 1.2 2-2.4"/><path d="M8 15h8"/></symbol><symbol id="i-chamber" viewBox="0 0 24 24"><path d="M3.5 18.5a8.5 8.5 0 0 1 17 0"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 7v13"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.5H8"/><path d="M12 8v4.3l2.8 1.8"/></symbol><symbol id="i-promise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M7 5H5v15.5h14V5h-2"/><path d="M8.5 13.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l1.9 1.9 3.3-3.7"/></symbol><symbol id="i-cand" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol><symbol id="i-claim" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.3l6.6 2.6 2.6 6.6z"/><path d="M10.1 12.9l10.4-9.4"/></symbol><symbol id="i-prebunk" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.6"/></symbol><symbol id="ewmark" viewBox="0 0 30 30"><rect width="30" height="30" fill="#221FC4"/><rect x="10" width="10" height="30" fill="#0D0B52"/><rect y="12" width="10" height="6" fill="#FFC53D"/><rect x="20" y="12" width="10" height="6" fill="#D81F27"/><path d="M8.5 8.5l13 13M21.5 8.5l-13 13" stroke="#FFC53D" stroke-width="3.4" stroke-linecap="round"/></symbol><symbol id="plusmark" viewBox="0 0 100 100"><g fill="currentColor"><rect x="29" y="5" width="19" height="24"/><rect x="52" y="5" width="20" height="43"/><rect x="52" y="31" width="42" height="17"/><rect x="6" y="31" width="42" height="17"/><rect x="6" y="52" width="42" height="17"/><rect x="29" y="52" width="19" height="43"/><rect x="52" y="52" width="42" height="17"/></g><rect x="52" y="72" width="20" height="23" fill="var(--signal)"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M10 9.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.3"/><path d="M12 14.6v.1"/></symbol><symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M8.5 11V4h7v7"/><path d="M10.5 7.4l1.2 1.2 2-2.4"/><path d="M8 15h8"/></symbol><symbol id="i-chamber" viewBox="0 0 24 24"><path d="M3.5 18.5a8.5 8.5 0 0 1 17 0"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 7v13"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.5H8"/><path d="M12 8v4.3l2.8 1.8"/></symbol><symbol id="i-promise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M7 5H5v15.5h14V5h-2"/><path d="M8.5 13.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l1.9 1.9 3.3-3.7"/></symbol><symbol id="i-cand" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol><symbol id="i-claim" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.3l6.6 2.6 2.6 6.6z"/><path d="M10.1 12.9l10.4-9.4"/></symbol><symbol id="i-prebunk" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.6"/></symbol><symbol id="plusmark" viewBox="0 0 100 100"><g fill="currentColor"><rect x="29" y="5" width="19" height="24"/><rect x="52" y="5" width="20" height="43"/><rect x="52" y="31" width="42" height="17"/><rect x="6" y="31" width="42" height="17"/><rect x="6" y="52" width="42" height="17"/><rect x="29" y="52" width="19" height="43"/><rect x="52" y="52" width="42" height="17"/></g><rect x="52" y="72" width="20" height="23" fill="var(--signal)"/></symbol></svg>
 <header class="bar">
   <div class="wrap">
     <div class="row">
-      <a class="brand ew" href="#top" aria-label="election.watch by Plus, back to top"><svg class="mk" aria-hidden="true"><use href="#ewmark"/></svg><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></a>
+      <a class="brand ew" href="#top" aria-label="election.watch by Plus, back to top"><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></a>
       <label class="sr" for="cty">Country</label><select id="cty" class="cty"></select>
       <a id="barShare" class="wa" href="#">Share</a>
     </div>
@@ -1138,13 +1135,14 @@ function copy(text, btn){
 }
 
 /* ---------- menubar ---------- */
-const JOIN = 'Join PesaCheck WhatsApp community';
-const joinBtn = () => `<a class="wa" href="${esc(Q.pesacheck.channel)}" target="_blank" rel="noopener">${WA}<span>${JOIN}</span></a>`;
+/* the CTA reads "Join us" (7 Dec 2026); its full name, for screen readers and the mouse tooltip, says where it goes */
+const JOIN = 'Join us', JOIN_TO = "Join us: PesaCheck's WhatsApp channel";
+const joinBtn = (id = '') => `<a ${id ? `id="${id}" ` : ''}class="wa" href="${esc(Q.pesacheck.channel)}" target="_blank" rel="noopener" aria-label="${esc(JOIN_TO)}" title="${esc(JOIN_TO)}">${WA}<span>${JOIN}</span></a>`;
 const waTo = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
 function renderBar(){
   const narrow = matchMedia('(max-width: 520px)').matches;   /* phones: SA / NG / KE, so the logo keeps its room */
   $('#cty').innerHTML = Object.values(Q.countries).map(c => `<option value="${c.code}" ${c.code === S.c ? 'selected' : ''} aria-label="${esc(c.name)}">${esc(narrow ? c.abbr || c.code.toUpperCase() : c.name)}</option>`).join('');
-  $('#barShare').outerHTML = `<a id="barShare" class="wa" href="${esc(Q.pesacheck.channel)}" target="_blank" rel="noopener" aria-label="${JOIN}">${WA}<span class="lbl">${JOIN}</span><span class="lbl-s" aria-hidden="true">Join</span></a>`;
+  $('#barShare').outerHTML = joinBtn('barShare');
 }
 
 /* ---------- hero: your ballots, the countdown and the road to the vote ---------- */
@@ -1490,7 +1488,7 @@ function renderPrebunk(){
 function renderFooter(){
   const F = Q.footer;
   $('#footer').innerHTML = `<div class="wrap">
-    <div class="ew"><svg class="mk" aria-hidden="true"><use href="#ewmark"/></svg><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></div>
+    <div class="ew"><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></div>
     <h2>Know before you vote</h2>
     <p style="opacity:.88;max-width:62ch">${esc(F.civic)}</p>
     ${joinBtn()}
