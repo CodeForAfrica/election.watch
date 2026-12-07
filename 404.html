@@ -684,7 +684,9 @@ const ZA_COUNCIL_AGE = {label: 'Average age, all councillors', value: '47.3 year
 
 window.QFYC = {
   /* Public address. live stays false until Plus holds the domain: until then WhatsApp messages carry no link. */
-  site: {name: 'election.watch', url: 'https://election.watch', live: false},
+  /* hide: sections taken out of the page and its menu, code kept. 7 Dec 2026: Ask ("Questions for your candidate") hidden to
+     declutter; remove 'ask' to bring it back, with its area picker. */
+  site: {name: 'election.watch', url: 'https://election.watch', live: false, hide: ['ask']},
   wikidata: COMMON.wikidata, pipeline: COMMON.pipeline, newsroom: COMMON.newsroom, pesacheck: COMMON.pesacheck, core: CORE, prebunk: PREBUNK,
   footer: null, /* set below */
   countries: {
@@ -1224,6 +1226,7 @@ const EASE = 'cubic-bezier(.2,.8,.2,1)';
 
 /* ---------- questions for your candidate ---------- */
 function renderAsk(){
+  if (!$('#ask')) return;   /* hidden through site.hide */
   const c = C(), a = c.areas.find(x => x.id === S.area[S.c]) || c.areas[0];
   S.area[S.c] = a.id;
   const topics = c.topics !== false;
@@ -1694,6 +1697,8 @@ document.addEventListener('click', e => {
   }
   else if (d.del){S.queue.splice(+d.del, 1); store.set('queue', S.queue); renderNewsroom()}
 });
+/* sections switched off in data.js (site.hide) leave the page and the menu before anything renders */
+(Q.site.hide || []).forEach(id => {document.getElementById(id)?.remove(); document.querySelector(`.nav a[href="#${id}"]`)?.remove()});
 const navLinks = [...document.querySelectorAll('.nav a')];
 const io = new IntersectionObserver(es => es.forEach(en => {if (en.isIntersecting){navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id)); const on = navLinks.find(a => a.classList.contains('on')), nav = $('.nav'); if (on){const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollTo({left: nav.scrollLeft + r.left - n.left - n.width / 2 + r.width / 2, behavior: 'smooth'})}}}), {rootMargin: '-45% 0px -50% 0px'});
 document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));

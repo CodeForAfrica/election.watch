@@ -15,7 +15,6 @@ the page links to its source. Records still being checked carry a "To confirm" b
 ## What's on the page
 
 - **Countdown:** days to the vote, a ballot box that posts each ballot the voter gets (tap it, or hover with a mouse), and the key dates on a timeline.
-- **Ask:** questions for your candidate: six for any candidate plus topic questions, ready to send on WhatsApp.
 - **How to vote:** what the electoral commission says you need on the day.
 - **Chambers:** who sits in the chamber being elected.
 - **History:** how the country has voted, with turnout.
