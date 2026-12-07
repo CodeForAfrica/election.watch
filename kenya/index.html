@@ -1461,7 +1461,6 @@ function renderNewsroom(){
 
 /* ---------- prebunking micro-course: any election, any country ---------- */
 const fill = t => {const b = C().body || 'the electoral commission'; return String(t).replace(/^\{body\}/, b[0].toUpperCase() + b.slice(1)).replace(/\{body\}/g, b)};
-const lessonCard = l => `Spot the trick: ${l.name}\n\n${fill(l.what)}\n\nExample: ${fill(l.example)}\n\nThe warning sign: ${fill(l.tell)}\nWhat to do: ${fill(l.do)}\n\nCheck before you share. Know before you vote.`;
 const allTricks = () => `5 tricks used to mislead voters, and what to do:\n\n${Q.prebunk.lessons.map((l, k) => `${k + 1}. ${l.name}: ${fill(l.do)}`).join('\n')}\n\nNot sure about a message? Send it to PesaCheck before you share it.\n\nCheck before you share. Know before you vote.`;
 function courseText(){
   const P = Q.prebunk, K = P.course;
@@ -1479,7 +1478,7 @@ function renderPrebunk(){
       <p style="margin:0"><b>The warning sign:</b> ${esc(fill(l.tell))}</p><p style="margin:0"><b>What to do:</b> ${esc(fill(l.do))}</p>
       <p style="margin:6px 0 0;font-weight:700">${esc(fill(l.quiz.q))}</p>
       <div class="opts">${l.quiz.o.map((o, k) => `<button data-ans="${k}">${esc(fill(o))}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>
-      <div class="btns">${waBtn(lessonCard(l), 'Share this card on WhatsApp')}${i < L.length - 1 ? `<button class="btn" data-lesson="${i + 1}">Next lesson ›</button>` : ''}</div></div>
+      ${i < L.length - 1 ? `<div class="btns"><button class="btn" data-lesson="${i + 1}">Next lesson ›</button></div>` : ''}</div>
     <div class="btns" style="margin-top:12px">${waBtn(allTricks(), 'Share all five tricks on WhatsApp')}</div>
     <details class="more card" style="margin-top:12px"><summary>The course for academy.AFRICA</summary>
       <p style="margin:10px 0 4px"><b>${esc(K.title)}</b>${badge({status: 'tbc'})}</p><p class="small" style="margin:0">${esc(K.blurb)} ${L.length} lessons, ${P.minutes} minutes, ${esc(K.level.toLowerCase())}, with a final quiz (pass mark ${K.pass}%) and a certificate. Built for academy.AFRICA, where PesaCheck's fact-checking courses already sit; the listing and PesaCheck as author are still to be agreed.</p>
