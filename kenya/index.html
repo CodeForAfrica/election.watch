@@ -18,9 +18,9 @@
 <style>
 /*
 VOICE   plain, calm and civic: a public notice that tells you what to do and what to ask, never who to vote for
-IDEA    the ballot papers you will be handed, shown before the day: the cover stacks this election's ballots beside a giant day count
+IDEA    the ballot papers you will be handed, shown before the day: the cover posts this election's ballots into a ballot box beside a giant day count
 PATTERN the ballot weave: strip-woven cloth (each strip sewn to the next) carrying the marks a voter makes, X, tick, inked dot, tally, polling-day diamond; bold as the cloth band under the cover and over the footer, quiet as a row of X and dot between sections and a woven edge on the menubar
-PICTURE the cobalt cover: the ballots you'll be handed (three hero options on trial: A loom of ballot strips, B ballots dropped in a see-through box, C the same box drawn by hand in white and marigold strokes, its lines drawing themselves; the original stack kept as Current), the day count, then a dated road of key dates
+PICTURE the cobalt cover: a hand-drawn ballot box on a white disc, the chosen ballot standing in its slot with an X; it leans towards the mouse and hops, and a tap posts the ballot
 COLOUR  Plus cobalt #221FC4 as the flat ground, indigo night #0D0B52 for the footer and deep strips, marigold #FFC53D, mineral off-white paper, signal red for alerts and the one pen mark, a warm yellow for the next date, WhatsApp green only on Join
 TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible for everything you read; LAYOUT one 760px column, bands full-bleed
 */
@@ -97,7 +97,7 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .big i{font-style:normal;display:block;margin-top:4px;font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .cover .when{font-size:15px;opacity:.92;margin-top:10px}
 .h-pic{margin:16px 0 0}
-.cover .fan{height:calc(150px + var(--n,3) * 30px);position:relative}
+.cover .fan{height:300px;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cover .fan svg{position:absolute;inset:0;width:100%;height:100%}
 .h-pic figcaption{font-size:14px;margin-top:8px;opacity:.95}
 .h-pic figcaption small{display:block;font-size:13px;opacity:.85;margin-top:3px}
@@ -129,14 +129,6 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .strip button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;text-align:left;padding:9px 10px;cursor:pointer;min-height:44px}
 .strip button.on{background:#fff;color:var(--cover)}
 .strip b{display:block;font-size:13.5px}.strip span{font-size:12.5px;opacity:.9}
-@keyframes xdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.fan .xmark{stroke-dasharray:1;display:none}.fan .front .xmark{display:inline}
-@media(prefers-reduced-motion:no-preference){.fan .front .xmark{animation:xdraw .6s var(--xd,.25s) ease-out both}}
-.fan .hd{fill:#E2E3FA;transition:fill .3s}.fan .front .hd{fill:#100E6E}
-.fan text.lb{font-family:var(--display);font-weight:800;fill:#0F141C;transition:fill .3s}.fan .front text.lb{fill:#fff}
-.fan .paper:not(.front){cursor:pointer}
-.fan .lift{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.fan .paper:not(.front):hover .lift{transform:translateY(-8px)}}
 .bal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
 .bal button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:13.5px;font-weight:700;min-height:36px;padding:0 11px;cursor:pointer}
 .bal button[aria-pressed=true]{background:#fff;color:var(--cover);border-color:#fff}
@@ -153,7 +145,7 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
   .big b{font-size:clamp(96px,12vw,200px);font-size:clamp(80px,38cqi,200px)}
   .h-pic{grid-column:2;grid-row:1;margin:6px 0 0}
   .h-road,.cover .strip{grid-column:1/-1}
-  .cover .fan{height:calc(290px + var(--n,3) * 34px)}
+  .cover .fan{height:420px}
   .cover .els{margin-top:12px}
   .ms{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 }
@@ -331,29 +323,7 @@ footer .wa{margin-top:16px}
 .cloth+.band::before{display:none}
 .bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:4px;background:repeating-linear-gradient(90deg,#221FC4 0 44px,#FFC53D 44px 50px,#221FC4 50px 80px,#0D0B52 80px 112px,#D81F27 112px 116px,#0D0B52 116px 144px,#FFC53D 144px 150px)}
 
-/* hero options (prototype): A loom, B ballot box, C the box drawn by hand; the picker sits in the prototype bar */
-.hpick{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 5px;margin-left:4px;vertical-align:middle}
-.hpick span{font-weight:700}
-.hpick button{font-size:12.5px;font-weight:700;border:1px solid var(--warn);background:transparent;color:var(--ink);padding:0 8px;min-height:30px;cursor:pointer}
-.hpick button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.fan .lx,.fan .px{transform-box:fill-box;transform-origin:center}
-.fan .ls{cursor:pointer}.fan .ls text{font-family:var(--display);font-weight:800}
-.fan .slip{cursor:pointer}.fan .slip text{font-family:var(--display);font-weight:700;fill:#0F141C}
-.fan .pp text{font-family:var(--display);font-weight:800;fill:#fff}
-/* C: the ballot box drawn by hand, in white and marigold strokes on the cobalt */
-.fan .ln{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.fan .ln.thin{stroke-width:1.6;opacity:.7}.fan .ln.faint{stroke-width:1.6;opacity:.35;stroke-dasharray:3 5}
-.fan .dr,.fan .xs{stroke-dasharray:1;stroke-dashoffset:0}
-.fan .xs{fill:none;stroke:var(--hi);stroke-width:4.5;stroke-linecap:round}
-.fan .bg{fill:var(--cover)}
-.fan .slit{fill:#0D0B52;stroke:#fff;stroke-width:1.6}
-.fan .mk{fill:none;stroke:var(--hi);stroke-width:2;stroke-linecap:round;opacity:.9}
-.fan.v-drawn .slip text,.fan.v-drawn .pp text{fill:#fff}
-.cover .fan.v-box{height:calc(190px + var(--n,3) * 30px)}
-@media(min-width:760px){.cover .fan.v-box{height:calc(300px + var(--n,3) * 34px)}}
-/* C: the ballot box on a white disc */
-.cover .fan.v-drawn{height:300px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-@media(min-width:760px){.cover .fan.v-drawn{height:420px}}
+/* the cover picture: the ballot box on a white disc */
 .fan .bb-ln{fill:none;stroke:#0D0B52;stroke-width:var(--sw,2.4px);stroke-linecap:round;stroke-linejoin:round}
 .fan .bb-ln.thin{stroke-width:calc(var(--sw,2.4px) * .62)}
 .fan .bb-x{fill:none;stroke:#D81F27;stroke-width:calc(var(--sw,2.4px) * 1.25);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
@@ -380,7 +350,7 @@ footer .wa{margin-top:16px}
     </nav>
   </div>
 </header>
-<div class="proto"><div class="wrap"><b>Prototype.</b> Figures carry their source; anything marked <span class="badge sample">Sample</span> or <span class="badge tbc">To confirm</span> is not yet verified. <span class="hpick" id="heroPick"></span></div></div>
+<div class="proto"><div class="wrap"><b>Prototype.</b> Figures carry their source; anything marked <span class="badge sample">Sample</span> or <span class="badge tbc">To confirm</span> is not yet verified.</div></div>
 <main>
   <section id="top" class="cover" aria-label="Countdown"><div id="cover"></div></section>
   <div class="cloth" id="clothTop" aria-hidden="true"></div>
@@ -1215,14 +1185,14 @@ function renderCover(){
       <p class="sub">${esc(past ? (c.coverPast || `Voting took place on ${fmtDate(e.date)}. Ask the winners what they will do first, what it will cost and when they will report back.`) : (c.coverPre || ''))}</p>
       ${big}
     </div>
-    <figure class="h-pic"><div class="fig fan v-${S.hero}" id="fan" style="--n:${Math.max(1, ballots.length)}" role="img" aria-label="${esc((v.ballotsTitle || 'Your ballots') + ': ' + ballots.map(b => b.b).join(', '))}"><svg></svg></div>
+    <figure class="h-pic"><div class="fig fan" id="fan" role="img" aria-label="${esc((v.ballotsTitle || 'Your ballots') + ': ' + ballots.map(b => b.b).join(', '))}"><svg></svg></div>
       <figcaption><b>${esc(v.ballotsTitle || 'Your ballots')}</b>${v.ballotsStatus ? badge({status: v.ballotsStatus}) : ''}
         ${ballots.length > 1 ? `<div class="bal" role="group" aria-label="Bring a ballot to the front">${ballots.map((b, k) => `<button data-bal="${k}" aria-pressed="${k === front}">${esc(b.b)}</button>`).join('')}</div>` : ''}
         <p class="bal-s" aria-live="polite">${ballots[front] ? `${esc(ballots[front].b)}: ${esc(ballots[front].s)}` : ''}</p>${v.ballotsNote ? `<small>${esc(v.ballotsNote)}</small>` : ''}</figcaption></figure>
     <div class="h-road"><h2>Key dates</h2>${road}<ol class="ms">${list}</ol>${srcLine(e.source)}</div>
     <div class="strip" role="group" aria-label="Switch country">${strip}</div>
   </div>`;
-  drawHero(ballots, fkey, c); layoutRoad();
+  drawHero(ballots, fkey); layoutRoad();
   clearInterval(tick);
   if (hasDate && !past){
     const step = () => {
@@ -1251,73 +1221,8 @@ function layoutRoad(){
   roadRO && roadRO.disconnect(); roadRO = new ResizeObserver(lay); roadRO.observe(road); lay();
 }
 
-/* The picture: this election's ballot papers in a stack, one named tab per ballot, the front one marked X.
-   On arrival the papers are dealt in, back to front, then the X is drawn. Tap a tab (or a name below) and
-   that ballot lifts out and slots in at the front. Off under reduced motion. Abstract rows, no real names. */
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
-function drawFan(ballots, key, play){
-  const box = $('#fan'); if (!box) return; const svg = box.querySelector('svg'), n = ballots.length;
-  let front = Math.min(S.front[key] || 0, Math.max(0, n - 1)), dealt = false, busy = false, g = null, lastW = 0, lastH = 0;
-  const depth = k => k === front ? 0 : k < front ? k + 1 : k;
-  const T = (d, up = 0) => `translate(${d ? [0, -7, 6, -4, 8, -6][d % 6] : 0}px, ${-d * g.tab - up}px) rotate(${d ? [0, .9, -.5, .7, -.8, .4][d % 6] : -1.2}deg)`;
-  const paper = (b, k) => {
-    const {pw, ph, tab, rows, rh, x0} = g, fs = Math.max(11, Math.min(17, (pw - 26) / (b.b.length * .6))), top = -ph, hh = tab + 8;
-    const rowsSvg = Array.from({length: rows}, (_, r) => {const y = top + hh + 6 + r * rh, m = y + rh / 2; return `<circle cx="${x0 + 22}" cy="${m}" r="${Math.min(8, rh * .25)}" fill="#DADDE7"/>
-      <rect x="${x0 + 40}" y="${m - 6}" width="${(pw - 96) * (.5 + ((r * 37 + k * 13) % 45) / 100)}" height="5" rx="2.5" fill="#C6CAD6"/><rect x="${x0 + 40}" y="${m + 4}" width="${(pw - 96) * .38}" height="4" rx="2" fill="#E3E5EC"/>
-      <rect x="${-x0 - 33}" y="${m - 10}" width="20" height="20" rx="3" fill="none" stroke="#A3A9B6" stroke-width="1.5"/>
-      ${r < rows - 1 ? `<line x1="${x0 + 12}" x2="${-x0 - 12}" y1="${y + rh}" y2="${y + rh}" stroke="#EEF0F4"/>` : ''}`}).join('');
-    const xr = -x0 - 23, xy = top + hh + 6 + rh * (rows > 2 ? 1.5 : .5);
-    return `<g class="paper${k === front ? ' front' : ''}" data-k="${k}" style="transform:${T(depth(k))}"><g class="lift">
-      <rect x="${x0 + 3}" y="${top + 8}" width="${pw}" height="${ph}" rx="6" fill="#06054A" opacity=".3"/>
-      <rect x="${x0}" y="${top}" width="${pw}" height="${ph}" rx="6" fill="#FBFBF8"/>
-      <path class="hd" d="M${x0} ${top + hh}V${top + 6}a6 6 0 0 1 6-6h${pw - 12}a6 6 0 0 1 6 6V${top + hh}z"/>
-      <text class="lb" x="${x0 + 13}" y="${top + tab * .55 + fs * .36}" font-size="${fs.toFixed(1)}">${esc(b.b)}</text>
-      ${rowsSvg}
-      <path class="xmark" pathLength="1" d="M${xr - 13} ${xy - 13} L${xr + 13} ${xy + 13} M${xr + 13} ${xy - 13} L${xr - 13} ${xy + 13}" stroke="#E5232B" stroke-width="5.5" stroke-linecap="round" fill="none"/>
-    </g></g>`;
-  };
-  const els = () => [...svg.querySelectorAll('.paper')];
-  const order = () => els().sort((a, b) => depth(+b.dataset.k) - depth(+a.dataset.k)).forEach(el => el.parentNode.appendChild(el));
-  const build = () => {
-    const W = box.clientWidth, H = box.clientHeight; if (!W || !H || (W === lastW && H === lastH)) return; lastW = W; lastH = H;
-    const tab = W < 420 ? 28 : 31, pw = Math.min(W * .86, 430), ph = H - 14 - (n - 1) * tab, rows = Math.max(2, Math.min(6, Math.floor((ph - 64) / 34)));
-    g = {tab, pw, ph, rows, rh: (ph - tab - 22) / rows, x0: -pw / 2};
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.innerHTML = n ? `<g transform="translate(${W / 2} ${H - 10})">${ballots.map(paper).join('')}</g>` : '';
-    order();
-    if (!dealt){dealt = true; if (play) deal(H)}
-  };
-  const deal = H => {
-    const step = 110;
-    svg.style.setProperty('--xd', (n * step + 420) + 'ms');
-    els().forEach(el => {const d = depth(+el.dataset.k), k = +el.dataset.k;
-      el.animate([{transform: `translate(${(k % 2 ? 1 : -1) * 24}px, ${H * .55}px) rotate(${(k % 2 ? 1 : -1) * 7}deg)`, opacity: 0}, {transform: T(d), opacity: 1}],
-        {duration: 640, delay: (n - 1 - d) * step, easing: EASE, fill: 'backwards'})});
-  };
-  const setFront = k => {
-    if (k === front || busy || !g || !ballots[k]) return;
-    const before = new Map(els().map(el => [el, depth(+el.dataset.k)])), pick = els().find(el => +el.dataset.k === k);
-    front = S.front[key] = k; svg.style.setProperty('--xd', '.25s');
-    const cap = box.closest('figure'); cap.querySelectorAll('[data-bal]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.bal === k));
-    const sEl = cap.querySelector('.bal-s'); if (sEl) sEl.textContent = `${ballots[k].b}: ${ballots[k].s}`;
-    const settle = () => {
-      order(); els().forEach(el => {const d = depth(+el.dataset.k); el.classList.toggle('front', d === 0);
-        const from = el === pick ? T(before.get(el), g.ph * .5) : T(before.get(el)); el.style.transform = T(d);
-        if (!still()) el.animate([{transform: from}, {transform: T(d)}], {duration: el === pick ? 420 : 380, easing: EASE})});
-      busy = false;
-    };
-    if (still()){settle(); return}
-    busy = true; pick.classList.remove('front');
-    let done = false; const go = () => {if (!done){done = true; lift.cancel(); settle()}};
-    const lift = pick.animate([{transform: T(before.get(pick))}, {transform: T(before.get(pick), g.ph * .5)}], {duration: 260, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards'});
-    lift.finished.then(go, go);
-    setTimeout(go, 600);   /* in case the tab is hidden mid-move */
-  };
-  box.onclick = e => {const p = e.target.closest && e.target.closest('.paper'); if (p) setFront(+p.dataset.k)};
-  fanCtl = {setFront};
-  fanRO && fanRO.disconnect(); fanRO = new ResizeObserver(build); fanRO.observe(box); build();
-}
 
 /* ---------- questions for your candidate ---------- */
 function renderAsk(){
@@ -1640,198 +1545,17 @@ function cloth(seed, order = 'cncgcncpcncr', H = 64, W = 3000, s = 30){
 /* ---------- hero picture: three new options to compare with the current stack (prototype only) ----------
    Each entrance is one timeline of WAAPI animations with delays, so it can be scrubbed and survives a hidden tab.
    The long entrance plays on load, on switching option and on Replay; other re-renders draw the picture at rest. */
-const HEROES = [['loom', 'A: Loom'], ['box', 'B: Ballot box'], ['drawn', 'C: Drawn box'], ['stack', 'Current']];
-S.hero = store.get('hero', 'drawn'); if (S.hero === 'tally') S.hero = 'drawn';   /* C was a tally of days; he kept its drawn style for the box */ if (!HEROES.some(h => h[0] === S.hero)) S.hero = 'drawn';
-let heroPlay = true;
-const SPRING = 'cubic-bezier(.3,1.45,.5,1)', STAMP = [{opacity: 0, transform: 'scale(1.9) rotate(-14deg)'}, {opacity: 1, transform: 'none'}];
-function renderHeroPick(){
-  const el = $('#heroPick'); if (!el) return;
-  el.innerHTML = `<span>Hero:</span>${HEROES.map(([k, l]) => `<button data-hero="${k}" aria-pressed="${S.hero === k}">${esc(l)}</button>`).join('')}<button data-replay="1">Replay</button>`;
-}
+let heroPlay = true;   /* the cover's entrance plays once, on load */
+const SPRING = 'cubic-bezier(.3,1.45,.5,1)';
 function heroFront(ballots, k){
   const cap = $('#fan')?.closest('figure'); if (!cap || !ballots[k]) return;
   cap.querySelectorAll('[data-bal]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.bal === k));
   const s = cap.querySelector('.bal-s'); if (s) s.textContent = `${ballots[k].b}: ${ballots[k].s}`;
 }
 function heroMount(build){const box = $('#fan'); fanRO && fanRO.disconnect(); fanRO = new ResizeObserver(() => build()); fanRO.observe(box); build()}
-function drawHero(ballots, key, c){
-  const play = heroPlay && !still(); heroPlay = false;
-  ({loom: drawLoom, box: drawBox, drawn: drawDisc}[S.hero] || drawFan)(ballots, key, play, c);
-}
+function drawHero(ballots, key){const play = heroPlay && !still(); heroPlay = false; drawDisc(ballots, key, play)}
 
-/* A: Loom. Each ballot is a strip of cloth, sewn edge to edge like strip-woven cloth. The strips weave in from above and
-   below; the chosen ballot's strip stands proud and takes the X. */
-const LOOM = [{g: WV.n, m: WV.g, t: WV.p}, {g: WV.g, m: WV.n, t: WV.n}, {g: WV.p, m: WV.c, t: WV.n}, {g: WV.r, m: WV.g, t: WV.p}, {g: WV.n, m: WV.p, t: WV.g}, {g: WV.p, m: WV.r, t: WV.n}];
-function drawLoom(ballots, key, play){
-  const box = $('#fan'); if (!box) return; const svg = box.querySelector('svg'), n = ballots.length, LIFT = 14;
-  let front = Math.min(S.front[key] || 0, Math.max(0, n - 1)), lastW = 0, lastH = 0, G = null;
-  /* one name size per strip; every strip's window sits at the same height, below the longest name */
-  /* on a wide strip a long name breaks onto two lines rather than shrinking */
-  const lines = (b, sw) => {const one = (sw - 24) / (b.b.length * .56); if (one >= 14 || !b.b.includes(' ')) return [b.b];
-    const w = b.b.split(' '); let best = null; for (let i = 1; i < w.length; i++){const a = w.slice(0, i).join(' '), z = w.slice(i).join(' '), m = Math.max(a.length, z.length); if (!best || m < best.m) best = {m, l: [a, z]}} return best.l};
-  const loomFs = (b, sw, H) => sw >= 150 ? Math.min(19, (sw - 24) / (Math.max(...lines(b, sw).map(l => l.length)) * .56)) : Math.max(10, Math.min(16, sw * .36, (H * .6 - 24) / (b.b.length * .56)));
-  const loomNameH = (b, sw, H) => sw >= 150 ? loomFs(b, sw, H) * (1 + (lines(b, sw).length - 1) * 1.15) + 28 : b.b.length * loomFs(b, sw, H) * .56 + 30;
-  const strip = (b, k) => {
-    const {sw, H, gap} = G, x = k * (sw + gap), p = LOOM[k % LOOM.length], r = rng(k * 131 + b.b.length * 7), wide = sw >= 150;
-    const fs = loomFs(b, sw, H), nameH = G.nameH;
-    const name = wide ? `<text x="${(x + 12).toFixed(1)}" y="${(14 + fs).toFixed(1)}" font-size="${fs.toFixed(1)}" fill="${p.t}">${lines(b, sw).map((l, i) => `<tspan x="${(x + 12).toFixed(1)}" dy="${i ? (fs * 1.15).toFixed(1) : 0}">${esc(l)}</tspan>`).join('')}</text>`
-      : `<text transform="translate(${(x + sw / 2 - fs * .36).toFixed(1)} 14) rotate(90)" font-size="${fs.toFixed(1)}" fill="${p.t}">${esc(b.b)}</text>`;
-    const ws = Math.min(sw - 14, 66), wx = x + (sw - ws) / 2, wy = nameH, cx = wx + ws / 2, cy = wy + ws / 2, a = ws * .3;
-    const win = `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="${ws.toFixed(1)}" height="${ws.toFixed(1)}" fill="#FBFBF8" ${p.g === WV.p ? `stroke="${WV.n}" stroke-opacity=".25"` : ''}/>
-      <rect x="${(cx - ws * .2).toFixed(1)}" y="${(cy - ws * .2).toFixed(1)}" width="${(ws * .4).toFixed(1)}" height="${(ws * .4).toFixed(1)}" fill="none" stroke="#A3A9B6" stroke-width="1.5"/>`;
-    const xm = `<g class="lx" style="opacity:${k === front ? 1 : 0}"><path d="M${(cx - a).toFixed(1)} ${(cy - a).toFixed(1)}L${(cx + a).toFixed(1)} ${(cy + a).toFixed(1)}M${(cx + a).toFixed(1)} ${(cy - a).toFixed(1)}L${(cx - a).toFixed(1)} ${(cy + a).toFixed(1)}" stroke="#E5232B" stroke-width="${Math.max(4, ws * .1).toFixed(1)}" stroke-linecap="round" fill="none"/></g>`;
-    const cols = Math.max(1, Math.round(sw / 30)), cs = sw / cols; let body = '', y = wy + ws + 10, row = 0;
-    while (y < H + LIFT){
-      const q = row % 3 === 1 ? r() * .5 + .5 : r() * .5; row++;
-      if (q < .5){const mk = MOTIFS[Math.floor(r() * MOTIFS.length)]; for (let i = 0; i < cols; i++) body += mark(mk, x + i * cs, y, cs, p.m, r); y += cs + 2}
-      else if (q < .75){const h = Math.round(cs * (.25 + r() * .15)); body += `<rect x="${x}" y="${y.toFixed(1)}" width="${sw.toFixed(1)}" height="${h}" fill="${p.m}"/>`; y += h + 5}
-      else {[0, 1, 2].forEach(i => body += `<rect x="${x}" y="${(y + i * 5).toFixed(1)}" width="${sw.toFixed(1)}" height="2.5" fill="${i === 1 ? WV.r : p.m}"/>`); y += 19}
-    }
-    return `<g class="ls" data-k="${k}" style="transform:translateY(${k === front ? -LIFT : 0}px)"><g class="li">
-      <rect x="${x.toFixed(1)}" y="0" width="${sw.toFixed(1)}" height="${H + LIFT}" fill="${p.g}"/>${name}${body}${win}${xm}</g></g>`;
-  };
-  const enter = () => {
-    const H = G.H + LIFT, step = Math.min(120, 520 / n);
-    svg.querySelectorAll('.li').forEach((el, k) => el.animate([{transform: `translateY(${k % 2 ? H : -H}px)`}, {transform: 'none'}], {duration: 780, delay: k * step, easing: EASE, fill: 'backwards'}));
-    const t1 = (n - 1) * step + 700, ls = svg.querySelector(`.ls[data-k="${front}"]`);
-    if (!ls) return;
-    ls.animate([{transform: 'translateY(0px)'}, {transform: `translateY(${-LIFT}px)`}], {duration: 340, delay: t1, easing: EASE, fill: 'backwards'});
-    ls.querySelector('.lx').animate(STAMP, {duration: 380, delay: t1 + 240, easing: SPRING, fill: 'backwards'});
-  };
-  const setFront = k => {
-    if (k === front || !ballots[k] || !G) return; svg.getAnimations({subtree: true}).forEach(x => x.finish());   /* a pick during the entrance ends it first */
-    const old = front; front = S.front[key] = k; heroFront(ballots, k);
-    const a = svg.querySelector(`.ls[data-k="${old}"]`), b = svg.querySelector(`.ls[data-k="${k}"]`), ax = a.querySelector('.lx'), bx = b.querySelector('.lx');
-    a.style.transform = 'translateY(0px)'; b.style.transform = `translateY(${-LIFT}px)`; ax.style.opacity = 0; bx.style.opacity = 1;
-    if (still()) return;
-    a.animate([{transform: `translateY(${-LIFT}px)`}, {transform: 'translateY(0px)'}], {duration: 320, easing: EASE});
-    b.animate([{transform: 'translateY(0px)'}, {transform: `translateY(${-LIFT}px)`}], {duration: 320, easing: EASE});
-    ax.animate([{opacity: 1}, {opacity: 0}], {duration: 180});
-    bx.animate(STAMP, {duration: 380, delay: 140, easing: SPRING, fill: 'backwards'});
-  };
-  const build = () => {
-    const W = box.clientWidth, Hb = box.clientHeight; if (!W || !Hb || (W === lastW && Hb === lastH)) return; const first = !lastW; lastW = W; lastH = Hb;
-    const gap = 4, tw = Math.min(W, 460), sw = n ? (tw - (n - 1) * gap) / n : 0;
-    G = {sw, gap, H: Hb - LIFT}; G.nameH = Math.max(0, ...ballots.map(b => loomNameH(b, sw, G.H)));
-    svg.setAttribute('viewBox', `0 0 ${W} ${Hb}`);
-    svg.innerHTML = n ? `<g transform="translate(${((W - tw) / 2).toFixed(1)} ${LIFT})">${ballots.map(strip).join('')}</g>` : '';
-    if (first && play) enter();
-  };
-  box.onclick = e => {const p = e.target.closest && e.target.closest('.ls'); if (p) setFront(+p.dataset.k)};
-  fanCtl = {setFront};
-  heroMount(build);
-}
-
-/* B: Ballot box, and C: the same box drawn by hand in the tally style (white and marigold strokes on cobalt; its lines
-   draw themselves). The other ballots, folded, drop through the slot into a see-through box; the chosen one slides into
-   the slot and is marked. Picking another pulls it out of the box. */
-function drawBox(ballots, key, play, c, drawn = false){
-  const box = $('#fan'); if (!box) return; const svg = box.querySelector('svg'), n = ballots.length;
-  let front = Math.min(S.front[key] || 0, Math.max(0, n - 1)), lastW = 0, lastH = 0, G = null, r = rng(11);
-  const ROT = [-2.2, 1.6, -1.1, 2.4, -1.7, .9];
-  const pileOf = k => ballots.map((_, i) => i).filter(i => i !== front).indexOf(k);
-  const slipT = i => `translate(${(G.sx + ((i * 23) % 17) - 8).toFixed(1)}px, ${(G.pileY - i * (G.slh + 3)).toFixed(1)}px) rotate(${ROT[i % ROT.length]}deg)`;
-  const dropT = () => `translate(${(G.slotX + G.slotW / 2 - G.slw / 2).toFixed(1)}px, ${(G.slotY - 44).toFixed(1)}px) rotate(0deg) scale(.55, .5)`;
-  /* hand-drawn lines: each edge bows a little, seeded so the drawing is the same on every render */
-  const f = v => v.toFixed(1);
-  const ln = (x1, y1, x2, y2, b = 1) => `M${f(x1)} ${f(y1)}Q${f((x1 + x2) / 2 + (r() - .5) * 2.6 * b)} ${f((y1 + y2) / 2 + (r() - .5) * 2.6 * b)} ${f(x2)} ${f(y2)}`;
-  const poly = pts => pts.map((p, i) => ln(p[0], p[1], pts[(i + 1) % pts.length][0], pts[(i + 1) % pts.length][1])).join('');
-  const rectD = (x, y, w, h) => poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]]);
-  const slip = (b, k) => {
-    const {slw, slh} = G, fs = Math.min(13, (slw - 26) / (b.b.length * .56)), tx = `<text x="14" y="${f(slh / 2 + fs * .36)}" font-size="${f(fs)}">${esc(b.b)}</text>`;
-    if (drawn) return `<g class="slip" data-k="${k}" style="transform:${slipT(pileOf(k))}"><rect class="bg" width="${f(slw)}" height="${slh}"/>
-      <path class="ln" d="${rectD(0, 0, slw, slh)}"/><path class="ln thin" d="${ln(slw * .9, 4, slw * .9, slh - 4, .4)}"/>${tx}</g>`;
-    return `<g class="slip" data-k="${k}" style="transform:${slipT(pileOf(k))}"><rect width="${f(slw)}" height="${slh}" rx="2" fill="#FBFBF8"/>
-      <rect width="6" height="${slh}" fill="#100E6E"/><line x1="${f(slw * .9)}" x2="${f(slw * .9)}" y1="3" y2="${slh - 3}" stroke="#DADDE7"/>${tx}</g>`;
-  };
-  const paper = b => {
-    const {px, pw, ph, py} = G, hh = 34, fs = Math.max(11, Math.min(17, (pw - 26) / (b.b.length * .58))), rows = Math.max(1, Math.min(4, Math.floor((G.slotY - py - hh - 12) / 30)));
-    const rh = 30, xr = px + pw - 21, xy = py + hh + 10 + rh / 2, name = `<text x="${px + 12}" y="${f(py + hh / 2 + fs * .36)}" font-size="${f(fs)}">${esc(b.b)}</text>`;
-    if (drawn){
-      const rowsSvg = Array.from({length: rows}, (_, i) => {const m = py + hh + 10 + i * rh + rh / 2;
-        return `<path class="ln thin" d="${ln(px + 12, m, px + 24, m, .5)}"/><path class="ln thin" d="${ln(px + 32, m, px + 32 + (pw - 80) * (.5 + ((i * 37) % 45) / 100), m, .6)}"/><path class="ln thin" d="${rectD(px + pw - 30, m - 9, 18, 18)}"/>`}).join('');
-      return `<g class="pp"><rect class="bg" x="${px}" y="${py}" width="${pw}" height="${ph}"/><path class="ln" d="${rectD(px, py, pw, ph)}"/>
-        <path class="ln" d="${ln(px + 6, py + hh, px + pw - 6, py + hh, .6)}"/>${name}${rowsSvg}
-        <g class="px"><path class="xs" pathLength="1" d="${ln(xr - 12, xy - 12, xr + 12, xy + 12, .6)}"/><path class="xs" pathLength="1" d="${ln(xr + 12, xy - 12, xr - 12, xy + 12, .6)}"/></g></g>`;
-    }
-    const rowsSvg = Array.from({length: rows}, (_, i) => {const m = py + hh + 10 + i * rh + rh / 2; return `<circle cx="${px + 18}" cy="${m}" r="7" fill="#DADDE7"/>
-      <rect x="${px + 32}" y="${m - 5}" width="${f((pw - 80) * (.5 + ((i * 37) % 45) / 100))}" height="5" rx="2.5" fill="#C6CAD6"/><rect x="${px + pw - 30}" y="${m - 9}" width="18" height="18" rx="3" fill="none" stroke="#A3A9B6" stroke-width="1.5"/>`}).join('');
-    return `<g class="pp"><rect x="${px + 3}" y="${py + 6}" width="${pw}" height="${ph}" rx="5" fill="#06054A" opacity=".3"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="5" fill="#FBFBF8"/>
-      <path d="M${px} ${py + hh}V${py + 5}a5 5 0 0 1 5-5h${pw - 10}a5 5 0 0 1 5 5V${py + hh}z" fill="#100E6E"/>${name}${rowsSvg}
-      <g class="px"><path d="M${xr - 12} ${xy - 12}L${xr + 12} ${xy + 12}M${xr + 12} ${xy - 12}L${xr - 12} ${xy + 12}" stroke="#E5232B" stroke-width="5" stroke-linecap="round" fill="none"/></g></g>`;
-  };
-  /* the drawn box: see-through, in three-quarter view; the back edges show faintly through it, a row of X and dot marks runs along its foot */
-  const boxBack = () => {const {bx, bw, bh, yb, dx, dy} = G, B = yb + bh;
-    return `<g class="bxd"><path class="ln faint" d="${ln(bx + dx, yb - dy, bx + dx, B - dy) + ln(bx + dx, B - dy, bx + bw + dx, B - dy) + ln(bx + dx, B - dy, bx, B)}"/></g>`};
-  const boxFront = () => {const {bx, bw, bh, yb, dx, dy, slotX, slotY, slotW} = G, R = bx + bw, B = yb + bh;
-    let row = ''; for (let x = bx + 14, i = 0; x < R - 10; x += 14, i++) row += i % 2 ? `M${f(x)} ${f(B - 10)}h.1` : `M${f(x - 3)} ${f(B - 13)}l6 6M${f(x + 3)} ${f(B - 13)}l-6 6`;
-    return `<g class="bxd"><path class="ln dr" pathLength="1" d="${rectD(bx, yb, bw, bh)}"/>
-      <path class="ln dr" pathLength="1" d="${ln(bx, yb, bx + dx, yb - dy) + ln(bx + dx, yb - dy, R + dx, yb - dy) + ln(R + dx, yb - dy, R, yb) + ln(R + dx, yb - dy, R + dx, B - dy) + ln(R + dx, B - dy, R, B)}"/>
-      <rect class="slit" x="${f(slotX)}" y="${f(slotY)}" width="${f(slotW)}" height="5" rx="2.5"/><path class="mk" d="${row}"/></g>`};
-  const paint = () => {
-    r = rng(11);
-    const {W, Hb, bx, bw, bh, yb, lidH, slotX, slotY, slotW} = G;
-    svg.setAttribute('viewBox', `0 0 ${W} ${Hb}`);
-    const clip = `<defs><clipPath id="slotclip"><rect x="0" y="0" width="${W}" height="${f(slotY + (drawn ? 2.5 : 3))}"/></clipPath></defs>`;
-    const slips = ballots.map((b, k) => k === front ? '' : slip(b, k)).join(''), pp = `<g clip-path="url(#slotclip)">${ballots[front] ? paper(ballots[front]) : ''}</g>`;
-    svg.innerHTML = drawn ? `${clip}${boxBack()}${slips}${boxFront()}${pp}` : `${clip}
-      <g class="bx"><rect x="${bx}" y="${yb}" width="${bw}" height="${bh}" fill="#fff" fill-opacity=".05"/></g>${slips}
-      <g class="bx"><rect x="${bx}" y="${yb}" width="${bw}" height="${bh}" rx="3" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
-        <rect x="${bx + 2}" y="${yb + bh - 12}" width="${bw - 4}" height="4" fill="${WV.g}"/><rect x="${bx + 2}" y="${yb + bh - 7}" width="${bw - 4}" height="2" fill="${WV.r}"/>
-        <rect x="${bx - 6}" y="${yb - 2}" width="${bw + 12}" height="${lidH}" rx="2" fill="#F4F5F1"/><rect x="${slotX}" y="${slotY}" width="${slotW}" height="6" rx="3" fill="${WV.n}"/></g>${pp}`;
-  };
-  /* the X: stamped on the solid box, drawn stroke by stroke on the hand-drawn one */
-  const markX = at => {const px = svg.querySelector('.px'); if (!px) return;
-    if (!drawn){px.animate(STAMP, {duration: 380, delay: at, easing: SPRING, fill: 'backwards'}); return}
-    px.querySelectorAll('.xs').forEach((p, i) => p.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 240, delay: at + i * 260, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'backwards'}));
-  };
-  const enter = () => {
-    const slips = [...svg.querySelectorAll('.slip')], step = Math.min(220, 900 / Math.max(1, slips.length));
-    let t0 = 420;
-    if (drawn){
-      svg.querySelectorAll('.dr').forEach((el, i) => el.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], {duration: 700, delay: i * 260, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'backwards'}));
-      svg.querySelectorAll('.faint, .slit, .mk').forEach(el => el.animate([{opacity: 0}, {opacity: getComputedStyle(el).opacity}], {duration: 400, delay: 760, fill: 'backwards'}));
-      t0 = 900;
-    } else svg.querySelectorAll('.bx').forEach(el => el.animate([{opacity: 0, transform: 'translateY(26px)'}, {opacity: 1, transform: 'none'}], {duration: 520, easing: EASE, fill: 'backwards'}));
-    slips.forEach((el, i) => el.animate([{transform: dropT(), opacity: 0}, {transform: dropT(), opacity: 1, offset: .15}, {transform: el.style.transform, opacity: 1}], {duration: 620, delay: t0 + i * step, easing: 'cubic-bezier(.5,0,.5,1)', fill: 'backwards'}));
-    const t1 = t0 + slips.length * step + 160, pp = svg.querySelector('.pp');
-    if (!pp) return;
-    pp.animate([{transform: `translateY(${-(G.ph + G.py + 14)}px)`}, {transform: 'none'}], {duration: 760, delay: t1, easing: EASE, fill: 'backwards'});
-    markX(t1 + 700);
-  };
-  const setFront = k => {
-    if (k === front || !ballots[k] || !G) return;
-    const before = new Map(ballots.map((_, i) => [i, pileOf(i)])), old = front;
-    front = S.front[key] = k; heroFront(ballots, k); paint();
-    if (still()) return;
-    svg.querySelector('.pp').animate([{transform: `translateY(${G.slotY - G.py}px)`}, {transform: 'none'}], {duration: 600, easing: EASE});
-    markX(480);
-    svg.querySelectorAll('.slip').forEach(el => {const i = +el.dataset.k; el.animate(i === old
-      ? [{transform: dropT(), opacity: 0}, {transform: dropT(), opacity: 1, offset: .2}, {transform: el.style.transform, opacity: 1}]
-      : [{transform: slipT(before.get(i))}, {transform: el.style.transform}], {duration: 560, easing: 'cubic-bezier(.5,0,.5,1)'})});
-  };
-  const build = () => {
-    const W = box.clientWidth, Hb = box.clientHeight; if (!W || !Hb || (W === lastW && Hb === lastH)) return; const first = !lastW; lastW = W; lastH = Hb;
-    const slh = 25, inner = Math.max(0, n - 1) * (slh + 3) + 24, py = 6;
-    if (drawn){
-      const dx = 20, dy = 13, bw = Math.min(W * .84, 380) - dx, bx = (W - bw - dx) / 2, bh = Math.max(Hb * .4, inner + 18, 84), yb = Hb - bh - 2;
-      const slw = bw * .7, pw = Math.min(bw * .74, 290), slotW = pw + 14, slotX = bx + (bw - slotW) / 2 + dx / 2, slotY = yb - dy / 2 - 2.5, ph = slotY + 24 - py;
-      G = {W, Hb, bx, bw, bh, yb, dx, dy, slotW, slotX, slotY, slw, slh, sx: bx + (bw - slw) / 2, pileY: yb + bh - 20 - slh, px: slotX + 7, pw, ph, py};
-    } else {
-      const bw = Math.min(W * .86, 380), bx = (W - bw) / 2, lidH = 14;
-      const bh = Math.max(Hb * .4, inner + lidH + 6, 84), yb = Hb - bh - 2, slotW = bw * .56, slotX = (W - slotW) / 2, slotY = yb + lidH / 2 - 4;
-      const slw = bw * .7, pw = Math.min(bw * .76, 290), ph = slotY + 26 - py;
-      G = {W, Hb, bx, bw, bh, yb, lidH, slotW, slotX, slotY, slw, slh, sx: bx + (bw - slw) / 2, pileY: yb + bh - 16 - slh, px: (W - pw) / 2, pw, ph, py};
-    }
-    paint();
-    if (first && play) enter();
-  };
-  box.onclick = e => {const p = e.target.closest && e.target.closest('.slip'); if (p) setFront(+p.dataset.k)};
-  fanCtl = {setFront};
-  heroMount(build);
-}
-
-/* C: the ballot box on a white disc (7 Dec 2026: "not blue on blue", a white circle behind, just an animated ballot box that
+/* The cover picture: the ballot box on a white disc (chosen 7 Dec 2026: "not blue on blue", a white circle behind, just an animated ballot box that
    moves when you hover it). Hand-drawn lines kept from the tally sketch. The chosen ballot sticks out of the slot with its X.
    Hover tilts the box towards the pointer and makes it hop; a tap or click posts the ballot and brings up the next one; the
    ballot buttons below post that ballot. */
@@ -1950,9 +1674,7 @@ document.addEventListener('click', e => {
     setTimeout(renderNewsroom, 400); return;
   }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; requestAnimationFrame(centerTabs);
-  if (d.hero){S.hero = d.hero; store.set('hero', d.hero); heroPlay = true; renderHeroPick(); renderCover()}
-  else if (d.replay){heroPlay = true; renderCover()}
-  else if (d.bal !== undefined){fanCtl && fanCtl.setFront(+d.bal)}
+  if (d.bal !== undefined){fanCtl && fanCtl.setFront(+d.bal)}
   else if (d.cty) setCountry(d.cty);
   else if (d.el){S.el[S.c] = d.el; S.issues[S.c] = null; S.picked[S.c] = {}; renderAll()}
   else if (d.issue){const on = S.issues[S.c], k = on.indexOf(d.issue); k < 0 ? on.push(d.issue) : on.splice(k, 1); renderAsk()}
@@ -1978,7 +1700,6 @@ const navLinks = [...document.querySelectorAll('.nav a')];
 const io = new IntersectionObserver(es => es.forEach(en => {if (en.isIntersecting){navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id)); const on = navLinks.find(a => a.classList.contains('on')), nav = $('.nav'); if (on){const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollTo({left: nav.scrollLeft + r.left - n.left - n.width / 2 + r.width / 2, behavior: 'smooth'})}}}), {rootMargin: '-45% 0px -50% 0px'});
 document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
 readRoute();
-renderHeroPick();
 renderAll();
 matchMedia('(max-width: 520px)').addEventListener('change', renderBar);
 [['#clothTop', 7, 'ngnpnrgnpgnr'], ['#clothFoot', 19, 'cgcpcrgcpcgr']].forEach(([q, seed, order]) => {const el = $(q); if (el) el.innerHTML = cloth(seed, order)});

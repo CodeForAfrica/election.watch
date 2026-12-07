@@ -14,7 +14,7 @@ the page links to its source. Records still being checked carry a "To confirm" b
 
 ## What's on the page
 
-- **Countdown:** days to the vote, a picture of the ballots each voter gets, and the key dates on a timeline.
+- **Countdown:** days to the vote, a ballot box that posts each ballot the voter gets (tap it, or hover with a mouse), and the key dates on a timeline.
 - **Ask:** questions for your candidate: six for any candidate plus topic questions, ready to send on WhatsApp.
 - **How to vote:** what the electoral commission says you need on the day.
 - **Chambers:** who sits in the chamber being elected.
@@ -24,8 +24,6 @@ the page links to its source. Records still being checked carry a "To confirm" b
 - **Candidates:** a searchable list, with Wikidata items where they exist.
 - **Send a claim:** sends a claim to PesaCheck's WhatsApp tip-line.
 - **Prebunk:** a short course, "Spot the trick before you share".
-
-The bar at the top of the preview switches between three cover animations that are under review.
 
 ## Addresses
 
