@@ -50,7 +50,9 @@ button,select,input,textarea{font:inherit;color:inherit}
 #promises,.nav a[href="#promises"]{--ground:light-dark(#F4F5F1,#0B1220)}
 #checks,.nav a[href="#checks"]{--ground:light-dark(#FCE9E2,#28160F)}
 #candidates,.nav a[href="#candidates"]{--ground:light-dark(#E5F1EA,#0E2118)}
-#newsroom,.nav a[href="#newsroom"]{--ground:light-dark(#0D0B52,#1A1763);color-scheme:dark}
+#newsroom{--ground:light-dark(#0D0B52,#1A1763);color-scheme:dark}
+.nav a[href="#newsroom"]{--ground:light-dark(#0D0B52,#1A1763)}
+.nav a[href="#newsroom"]:not(.on){color:#fff;border-color:transparent}
 #prebunk,.nav a[href="#prebunk"]{--ground:light-dark(#F1EAFA,#1C1531)}
 .band{background:var(--ground,var(--paper));color:var(--ink)}
 h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
@@ -108,6 +110,7 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .big i{font-style:normal;display:block;margin-top:4px;font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .cover .when{font-size:15px;opacity:.92;margin-top:10px}
 .h-pic{margin:16px 0 0}
+.h-tbc{margin:4px 0 0;font-size:14px;text-align:center;opacity:.92}
 .cover .fan{height:300px;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cover .fan svg{position:absolute;inset:0;width:100%;height:100%}
 .elnote{font-size:14px;background:var(--warn-soft);border-left:3px solid var(--warn);padding:6px 10px;margin:-6px 0 14px}
@@ -1191,7 +1194,7 @@ function renderCover(){
       <p class="sub">${esc(past ? (c.coverPast || `Voting took place on ${fmtDate(e.date)}. Ask the winners what they will do first, what it will cost and when they will report back.`) : (c.coverPre || ''))}</p>
       ${big}
     </div>
-    <figure class="h-pic"><div class="fig fan" id="fan" role="img" aria-label="${esc((v.ballotsTitle || 'Your ballots') + ': ' + ballots.map(b => b.b).join(', '))}"><svg></svg></div></figure>
+    <figure class="h-pic"><div class="fig fan" id="fan" role="img" aria-label="${esc((v.ballotsTitle || 'Your ballots') + ': ' + ballots.map(b => b.b).join(', '))}"><svg></svg></div>${v.ballotsStatus ? `<p class="h-tbc">Ballots${badge({status: v.ballotsStatus})}</p>` : ''}</figure>
     <div class="h-road"><h2>Key dates</h2>${road}<ol class="ms">${list}</ol>${srcLine(e.source)}</div>
     <div class="strip" role="group" aria-label="Switch country">${strip}</div>
   </div>`;
