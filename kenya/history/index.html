@@ -45,7 +45,8 @@ TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible fo
 /* ---------- three palettes to choose from (8 Dec 2026, prototype) ----------
    "Now" is the palette above, with no data-palette attribute. A, B and C replace it whole: inks, accent, cover, the four
    page grounds, the weave, the ballot box and the footer. In A, B and C a page keeps one ground across its tabs, and the
-   tiles and menu chips carry a thin edge so a tile never melts into the cover. The reserved colours (signal, ok, warn,
+   tiles and menu chips carry a thin edge so a tile never melts into the cover; the soft tint (meter track, progress bar,
+   labels) sits a step away from every page ground so it never vanishes into one. The reserved colours (signal, ok, warn,
    WhatsApp green) and the Plus mark never change. A switcher at the bottom of the page sets the attribute. */
 @property --claim-band{syntax:'<color>';inherits:true;initial-value:transparent}
 :root[data-palette]{--claim-band:var(--g-claim);--g-prom:var(--g-cand);--g-cham:var(--g-cand);--g-hist:var(--g-cand);--g-pre:var(--g-checks)}
@@ -55,7 +56,7 @@ TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible fo
 :root[data-palette=a]{
   --paper:light-dark(#F6F7FF,#0B1022);--card:light-dark(#FFFFFF,#141B36);--ink:light-dark(#0E1230,#E9EBFB);--muted:light-dark(#4A4F72,#A8AED0);
   --line:light-dark(rgba(14,18,48,.14),rgba(233,235,251,.16));
-  --cobalt:light-dark(#221FC4,#A9AEFF);--cobalt-soft:light-dark(#E4E6FF,#1D2453);--on-cobalt:light-dark(#FFFFFF,#0B1022);
+  --cobalt:light-dark(#221FC4,#A9AEFF);--cobalt-soft:light-dark(#B3B8F5,#303A8C);--on-cobalt:light-dark(#FFFFFF,#0B1022);
   --cover:light-dark(#221FC4,#1C1A9E);--cover-ink:#FFFFFF;--cover-hi:#B4B8FF;--cover-hi-ink:#14127A;--tile-edge:rgba(255,255,255,.5);
   --foot:#0D0B52;--foot-ink:#EEF0FF;--claim-ink:#FFFFFF;
   --g-vote:light-dark(#FFFFFF,#121A3A);--g-cand:light-dark(#E4E6FF,#1A2150);--g-checks:light-dark(#C9CDFF,#252D70);--g-claim:light-dark(#0D0B52,#221FC4);
@@ -65,7 +66,7 @@ TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible fo
 :root[data-palette=b]{
   --paper:light-dark(#FAF7FD,#120B1F);--card:light-dark(#FFFFFF,#1D1430);--ink:light-dark(#1A1023,#EEE8F7);--muted:light-dark(#584B68,#B4A8C9);
   --line:light-dark(rgba(26,16,35,.14),rgba(238,232,247,.16));
-  --cobalt:light-dark(#5B21B6,#C9B0FF);--cobalt-soft:light-dark(#EEE6FF,#2A1B47);--on-cobalt:light-dark(#FFFFFF,#120B1F);
+  --cobalt:light-dark(#5B21B6,#C9B0FF);--cobalt-soft:light-dark(#DCCCFA,#3D2A66);--on-cobalt:light-dark(#FFFFFF,#120B1F);
   --cover:light-dark(#3A1478,#2A0E5C);--cover-ink:#FFFFFF;--cover-hi:#FF9ACB;--cover-hi-ink:#3A1478;--tile-edge:rgba(255,255,255,.45);
   --foot:#2A0E5C;--foot-ink:#F5EFFF;--claim-ink:#FFFFFF;
   --g-vote:light-dark(#EEE6FF,#1F1638);--g-cand:light-dark(#FFFFFF,#17102A);--g-checks:light-dark(#FFE4F1,#2E1527);--g-claim:light-dark(#2A0E5C,#4B1D8F);
@@ -76,7 +77,7 @@ TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible fo
 :root[data-palette=c]{
   --paper:light-dark(#F2EEE3,#121212);--card:light-dark(#FFFFFF,#1D1D1B);--ink:light-dark(#111111,#F2EEE3);--muted:light-dark(#4F4A40,#B8B1A2);
   --line:light-dark(rgba(17,17,17,.2),rgba(242,238,227,.18));
-  --cobalt:light-dark(#111111,#FFD43B);--cobalt-soft:light-dark(#E8E2D2,#2A2617);--on-cobalt:light-dark(#FFD43B,#111111);
+  --cobalt:light-dark(#111111,#FFD43B);--cobalt-soft:light-dark(#D2CAB4,#45402C);--on-cobalt:light-dark(#FFD43B,#111111);
   --cover:light-dark(#F2EEE3,#161616);--cover-ink:light-dark(#111111,#F2EEE3);--cover-hi:#FFD43B;--cover-hi-ink:#111111;
   --cover-mark:light-dark(#111111,#FFD43B);--cover-hi-text:light-dark(#111111,#FFD43B);--tile-edge:light-dark(#111111,rgba(242,238,227,.45));
   --foot:#141414;--foot-ink:#F2EEE3;
