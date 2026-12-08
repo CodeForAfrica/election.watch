@@ -14,21 +14,24 @@ the page links to its source. Records still being checked carry a "To confirm" b
 
 ## What's on the page
 
-- **Countdown:** days to the vote, a ballot box that posts each ballot the voter gets (tap it, or hover with a mouse), and the key dates on a timeline.
+The home page has the countdown, a ballot box that posts each ballot the voter gets (tap it, or hover with a mouse), four
+tiles and the key dates. Each tile opens a short page:
+
 - **How to vote:** what the electoral commission says you need on the day.
-- **Chambers:** who sits in the chamber being elected.
-- **History:** how the country has voted, with turnout.
-- **Promises:** what parties and candidates pledged, with ratings where a tracker has published them.
-- **Fact-checks:** published checks from PesaCheck, Africa Check, Dubawa and FactCheckHub, linked to the originals.
-- **Candidates:** a searchable list, with Wikidata items where they exist.
+- **Who's who:** a searchable list of candidates, with Wikidata items where they exist; what parties and candidates
+  promised, with ratings where a tracker has published them; who sits in the chamber; and how the country has voted, with
+  turnout.
+- **What's true:** published checks from PesaCheck, Africa Check, Dubawa and FactCheckHub, linked to the originals, and
+  "Spot the trick before you share", a short course.
 - **Send a claim:** sends a claim to PesaCheck's WhatsApp tip-line.
-- **Prebunk:** a short course, "Spot the trick before you share".
 
 ## Addresses
 
-Pages follow `/<country>/<election>/<area>`, and both the election and the area are optional. On this preview
-that's `codeforafrica.github.io/election.watch/kenya/…`. Each country has its own page. Deeper addresses are
-served by `404.html`, which reads the address itself and opens the right election and area.
+Pages follow `/<country>/<election>/<area>/<section>`, and the election, the area and the section are all optional. The
+sections are `how-to-vote`, `candidates`, `promises`, `chamber`, `history`, `fact-checks`, `spot-the-trick` and
+`send-a-claim`. On this preview that's `codeforafrica.github.io/election.watch/kenya/fact-checks`, for example. Each
+country has its own page. Deeper addresses are served by `404.html`, which reads the address itself and opens the right
+election, area and section.
 
 ## Who's behind it
 

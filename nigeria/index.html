@@ -41,19 +41,22 @@ button,select,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 .band{padding:40px 0 38px;position:relative}
-/* section grounds (8 Dec 2026): every section has its own ground so a reader on a phone can tell where one ends and
-   the next begins; each menu chip wears its section's ground, so the menu is also the colour key. "Send a claim", the one
-   place that asks the reader to act, is the dark band (its inks flip with color-scheme). */
-#vote,.nav a[href="#vote"]{--ground:light-dark(#FFF0C4,#231C0A)}
-#chambers,.nav a[href="#chambers"]{--ground:light-dark(#FFFFFF,#101A2C)}
-#history,.nav a[href="#history"]{--ground:light-dark(#E7E7FB,#15193F)}
-#promises,.nav a[href="#promises"]{--ground:light-dark(#F4F5F1,#0B1220)}
-#checks,.nav a[href="#checks"]{--ground:light-dark(#FCE9E2,#28160F)}
-#candidates,.nav a[href="#candidates"]{--ground:light-dark(#E5F1EA,#0E2118)}
+/* section grounds (8 Dec 2026): every section has its own ground, so a reader on a phone can tell where one ends and
+   the next begins. "Send a claim", the one place that asks the reader to act, is the dark band (its inks flip with
+   color-scheme). The four pages carry the ground of their first section on their menu chip and home tile. */
+#vote{--ground:light-dark(#FFF0C4,#231C0A)}
+#chambers{--ground:light-dark(#FFFFFF,#101A2C)}
+#history{--ground:light-dark(#E7E7FB,#15193F)}
+#promises{--ground:light-dark(#F4F5F1,#0B1220)}
+#checks{--ground:light-dark(#FCE9E2,#28160F)}
+#candidates{--ground:light-dark(#E5F1EA,#0E2118)}
 #newsroom{--ground:light-dark(#0D0B52,#1A1763);color-scheme:dark}
-.nav a[href="#newsroom"]{--ground:light-dark(#0D0B52,#1A1763)}
-.nav a[href="#newsroom"]:not(.on){color:#fff;border-color:transparent}
-#prebunk,.nav a[href="#prebunk"]{--ground:light-dark(#F1EAFA,#1C1531)}
+[data-page=vote]{--ground:light-dark(#FFF0C4,#231C0A)}
+[data-page=who]{--ground:light-dark(#E5F1EA,#0E2118)}
+[data-page=true]{--ground:light-dark(#FCE9E2,#28160F)}
+[data-page=claim]{--ground:light-dark(#0D0B52,#1A1763)}
+.nav a[data-page=claim]:not(.on){color:#fff;border-color:transparent}
+#prebunk{--ground:light-dark(#F1EAFA,#1C1531)}
 .band{background:var(--ground,var(--paper));color:var(--ink)}
 h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,6.2vw,34px);font-weight:800;letter-spacing:-.01em}
@@ -84,9 +87,10 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
   min-height:44px;padding:0 14px;border:0;cursor:pointer;white-space:nowrap}
 .wa svg{width:20px;height:20px;flex:none}
 .wa:hover{filter:brightness(.95)}
-.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.nav{display:flex;gap:3px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:6px 11px;background:var(--ground,var(--card))}
+/* the menu names the four pages; it fills the width as four colour blocks; on a phone it runs edge to edge so it fits 375px */
+.nav a{flex:1 0 auto;text-align:center;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ink);border:0;padding:8px 6px;background:var(--ground,var(--card))}
 .nav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .proto{background:var(--warn-soft);color:var(--ink);font-size:13.5px;padding:7px 0}
 .proto b{color:var(--warn)}
@@ -96,7 +100,7 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .cover .hero{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
 .h-text{display:contents}
 .cover .k{order:1;font-size:15px;opacity:.88}
-.cover h1{order:2}.cover .big{order:3}.cover .when{order:4}.h-pic{order:5}.cover .els{order:6}.cover .sub{order:7}.h-road{order:8}.cover .strip{order:9}
+.cover h1{order:2}.cover .big{order:3}.cover .when{order:4}.h-pic{order:5}.cover .tiles{order:6}.cover .els{order:7}.cover .sub{order:8}.h-road{order:9}
 .cover .badge,.cover .badge.tbc,.cover .badge.sample{color:var(--hi)}
 .els{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 2px}
 .els button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;text-align:left;padding:6px 10px;cursor:pointer;min-height:44px}
@@ -111,7 +115,15 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .cover .when{font-size:15px;opacity:.92;margin-top:10px}
 .h-pic{margin:16px 0 0}
 .h-tbc{margin:4px 0 0;font-size:14px;text-align:center;opacity:.92}
-.cover .fan{height:300px;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* home tiles: the four pages, each in its own ground */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.tile{display:flex;flex-direction:column;gap:5px;background:var(--ground);color:var(--ink);text-decoration:none;padding:13px 13px 15px;min-height:138px}
+.tile[data-page=claim]{color:#fff}
+.tile .ic{stroke:currentColor;width:26px;height:26px;margin:0 0 4px}
+.tile b{font-family:var(--display);font-stretch:112%;font-size:19px;font-weight:800;line-height:1.1}
+.tile span{font-size:14px;line-height:1.35;opacity:.86}
+.tile:hover{filter:brightness(.97)}.tile:focus-visible{outline-color:#fff}
+.cover .fan{height:240px;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cover .fan svg{position:absolute;inset:0;width:100%;height:100%}
 .elnote{font-size:14px;background:var(--warn-soft);border-left:3px solid var(--warn);padding:6px 10px;margin:-6px 0 14px}
 .cover .sub{font-size:17px;opacity:.94;max-width:50ch;margin:14px 0 0}
@@ -136,11 +148,10 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .ms li.p{opacity:.66}
 .ms li.nx b{color:var(--cover);background:var(--hi);padding:1px 5px;margin-left:-5px;justify-self:start}
 .ms .nsrc{color:#fff;opacity:.75;font-size:13px}
+.ms.one{grid-template-columns:minmax(0,1fr)}
+.alld summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;margin-top:6px}
+.alld[open] summary{margin-bottom:8px}
 .cover .src,.cover .src a{color:rgba(255,255,255,.82)}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
-.strip button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;text-align:left;padding:9px 10px;cursor:pointer;min-height:44px}
-.strip button.on{background:#fff;color:var(--cover)}
-.strip b{display:block;font-size:13.5px}.strip span{font-size:12.5px;opacity:.9}
 .road .lb{transform:none;position:absolute;top:calc(16px + var(--lane,0) * 19px);font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.2;padding-left:6px;border-left:1px solid rgba(255,255,255,.55)}
 .road .lb.r{transform:translateX(-100%);padding:0 6px 0 0;border-left:0;border-right:1px solid rgba(255,255,255,.55)}
 .road .lb::before{content:'';position:absolute;left:-1px;bottom:100%;height:calc(8px + var(--lane,0) * 19px);border-left:1px solid rgba(255,255,255,.55)}
@@ -152,7 +163,9 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
   .h-text{display:block;grid-column:1;grid-row:1;container-type:inline-size}
   .big b{font-size:clamp(96px,12vw,200px);font-size:clamp(80px,38cqi,200px)}
   .h-pic{grid-column:2;grid-row:1;margin:6px 0 0}
-  .h-road,.cover .strip{grid-column:1/-1}
+  .h-road,.cover .tiles{grid-column:1/-1}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:26px}
+  .tile{min-height:150px}
   .cover .fan{height:420px}
   .cover .els{margin-top:12px}
   .ms{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
@@ -174,6 +187,10 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .card{background:var(--card);border:1px solid var(--line);padding:14px 15px}
 .list{display:grid;gap:10px}
 details.more summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+/* every fold shows that it opens: + closed, − open */
+details.more summary::after,.alld summary::after,.about summary::after{content:'+';margin-left:auto;padding-left:14px;font-size:22px;font-weight:400;line-height:1}
+details.more[open]>summary::after,.alld[open]>summary::after,.about[open]>summary::after{content:'\2212'}
+details.more summary::-webkit-details-marker,.alld summary::-webkit-details-marker,.about summary::-webkit-details-marker{display:none}
 pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-size:13px;line-height:1.45;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .empty{border:1px dashed var(--line);padding:16px;color:var(--muted)}
 
@@ -277,6 +294,15 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .tabs button{flex:none;border:1px solid var(--line);background:var(--card);min-height:40px;padding:0 12px;cursor:pointer;font-size:14.5px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .tabs button.done::after{content:" ✓";color:var(--ok)}
+/* top of a page: back home (naming the election), then the page's sections as tabs */
+.crumb{margin:-6px 0 22px}
+.crumb .home{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;min-height:44px;padding:10px 0 0}
+.crumb .home small{font-weight:400;font-size:13.5px;color:var(--muted)}
+.crumb .home:hover{text-decoration:underline}
+.tabs.sub{margin:8px 0 0}
+.tabs.sub{gap:4px}
+.tabs.sub a{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;min-height:42px;padding:0 8px;font-size:14px;font-weight:700}
+.tabs.sub a[aria-current=page]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* footer */
 footer{background:#0D0B52;color:#F4F5F1;padding:34px 0 40px;margin-top:0;--paper:#F4F5F1}
@@ -290,6 +316,8 @@ footer h2{color:var(--paper)}
 .fcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
 .fcols p{margin:6px 0 0;font-size:14.5px;opacity:.85}
 .fcols h3{font-size:16px;color:var(--paper)}
+.about summary{cursor:pointer;font-weight:700;margin:22px 0 0;min-height:44px;display:flex;align-items:center}
+.about[open] summary{margin-bottom:6px}
 .fine{font-size:13px;opacity:.7;margin-top:24px}
 footer .wa{margin-top:16px}
 
@@ -314,6 +342,7 @@ footer .wa{margin-top:16px}
 #claimFb:empty{display:none}
 #candNone .btn{margin-top:8px}
 @media(max-width:740px){.bar .wa{padding:0 12px}}
+@media(max-width:520px){.nav{margin:0 -18px;gap:2px}.nav a{padding:9px 3px}}
 .wl{display:grid;gap:10px;margin-top:12px}
 .wl div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .wl b{flex-basis:100%;font-size:15px}
@@ -347,13 +376,11 @@ footer .wa{margin-top:16px}
 <header class="bar">
   <div class="wrap">
     <div class="row">
-      <a class="brand ew" href="#top" aria-label="election.watch by Plus, back to top"><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></a>
+      <a class="brand ew" href="#top" data-go="" aria-label="election.watch by Plus, home"><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></a>
       <label class="sr" for="cty">Country</label><select id="cty" class="cty"></select>
       <a id="barShare" class="wa" href="#">Share</a>
     </div>
-    <nav class="nav" aria-label="Sections">
-      <a href="#top">Countdown</a><a href="#ask">Ask</a><a href="#vote">How to vote</a><a href="#chambers">Chambers</a><a href="#history">History</a><a href="#promises">Promises</a><a href="#checks">Fact-checks</a><a href="#candidates">Candidates</a><a href="#newsroom">Send a claim</a><a href="#prebunk">Prebunk</a>
-    </nav>
+    <nav class="nav" aria-label="Pages" id="nav"></nav>
   </div>
 </header>
 <div class="proto"><div class="wrap"><b>Prototype.</b> Figures carry their source; anything marked <span class="badge sample">Sample</span> or <span class="badge tbc">To confirm</span> is not yet verified.</div></div>
@@ -416,7 +443,7 @@ footer .wa{margin-top:16px}
     <svg class="ic" aria-hidden="true"><use href="#i-claim"/></svg>
     <h2>Send a claim to the fact-checkers</h2>
     <p class="small" style="margin:4px 0 0">Pop-up fact-checking desk · PesaCheck</p>
-    <p class="lede">Seen something about this election that doesn't look right? Send it to PesaCheck's fact-checkers on their WhatsApp tip-line. For the campaign, a pop-up desk with partners from AFCA and ADDO would work through what people send in, starting with what is spreading fastest, and publish the checks in the grid above.</p>
+    <p class="lede">Seen something about this election that doesn't look right? Send it to PesaCheck's fact-checkers on their WhatsApp tip-line. For the campaign, a pop-up desk with partners from AFCA and ADDO would work through what people send in, starting with what is spreading fastest, and publish the checks under What's true.</p>
     <div class="body"></div>
   </div></section>
 
@@ -1074,7 +1101,7 @@ const Q = window.QFYC, $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k, d){try{const v = localStorage.getItem('qfyc.' + k); return v == null ? d : JSON.parse(v)}catch(e){return d}},
   set(k, v){try{localStorage.setItem('qfyc.' + k, JSON.stringify(v))}catch(e){}}};
-const S = {c: store.get('c', 'za'), area: {}, issues: {}, chamber: {}, hist: 'all', party: 'all', ptopic: 'all', candArea: 'all', candQ: '', el: {}, areaSet: {}, more: {}, front: {}, lesson: 0,
+const S = {sec: null, c: store.get('c', 'za'), area: {}, issues: {}, chamber: {}, hist: 'all', party: 'all', ptopic: 'all', candArea: 'all', candQ: '', el: {}, areaSet: {}, more: {}, front: {}, lesson: 0,
   picked: {}, done: store.get('done', {}), queue: store.get('queue', [])};
 if (location.hash && Q.countries[location.hash.slice(1)]) S.c = location.hash.slice(1);
 if (!Q.countries[S.c]) S.c = 'za';
@@ -1095,6 +1122,21 @@ const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor
 const slugify = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\(.*?\)/g, '').replace(/^city of /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const areaSlug = a => slugify(a.short || a.name);
 const segs = p => p.split('/').map(s => {try {return decodeURIComponent(s).toLowerCase()} catch (e) {return ''}}).filter(Boolean);
+/* pages (8 Dec 2026, the "radical" declutter): a home with the countdown and four tiles, and four short pages, one section
+   on screen at a time. Every section has its own address, election.watch/<country>/[<election>/][<area>/]<section>, so any one
+   can be shared on its own. */
+const PAGES = [
+  {id: 'vote', title: 'How to vote', blurb: 'What to bring on the day, and the dates that matter', icon: 'vote', secs: ['vote']},
+  {id: 'who', title: "Who's who", blurb: 'Candidates, what they promised, the chamber and past results', icon: 'cand', secs: ['candidates', 'promises', 'chambers', 'history']},
+  {id: 'true', title: "What's true", blurb: 'Fact-checks, and five tricks to spot before you share', icon: 'check', secs: ['checks', 'prebunk']},
+  {id: 'claim', title: 'Send a claim', blurb: "Seen something doubtful? Send it to PesaCheck's fact-checkers", icon: 'claim', secs: ['newsroom']}
+];
+const SEC = {vote: ['how-to-vote', 'How to vote'], candidates: ['candidates', 'Candidates'], promises: ['promises', 'Promises'], chambers: ['chamber', 'Chamber'],
+  history: ['history', 'History'], checks: ['fact-checks', 'Fact-checks'], prebunk: ['spot-the-trick', 'Spot the trick'], newsroom: ['send-a-claim', 'Send a claim']};
+const onPage = id => !!(SEC[id] && document.getElementById(id));   /* a section switched off in site.hide has left the page */
+const pageOf = sec => PAGES.find(p => p.secs.includes(sec));
+const pageSecs = p => p.secs.filter(onPage);
+const pagesShown = () => PAGES.filter(p => pageSecs(p).length);
 let ROUTE = null, BASE = '';   /* ROUTE: 'path' on the hosted site, 'hash' when opened as #/kenya/…, null in a preview (address left alone) */
 function readRoute(){
   const find = s => Object.values(Q.countries).find(x => x.slug === s || x.code === s);
@@ -1105,6 +1147,7 @@ function readRoute(){
   if (!x) return;
   S.c = x.code;
   p.slice(i + 1).forEach(sg => {
+    const sc = Object.keys(SEC).find(k => SEC[k][0] === sg); if (sc){if (onPage(sc)) S.sec = sc; return}
     const e = (x.elections || []).find(e => e.slug === sg || e.id === sg); if (e){S.el[x.code] = e.id; return}
     const a = x.areas.find(a => areaSlug(a) === sg || a.id === sg); if (!a) return;
     S.area[x.code] = S.areaSet[x.code] = a.id;
@@ -1115,9 +1158,11 @@ function routeParts(o = {}){
   const x = Q.countries[S.c], parts = [x.slug];
   const e = (x.elections || []).find(e => e.id === (o.el !== undefined ? o.el : S.el[S.c])); if (e) parts.push(e.slug);
   const a = x.areas.find(a => a.id === (o.area !== undefined ? o.area : S.areaSet[S.c])); if (a) parts.push(areaSlug(a));
+  const sc = o.sec !== undefined ? o.sec : S.sec; if (sc && SEC[sc]) parts.push(SEC[sc][0]);
   return '/' + parts.join('/');
 }
 const pageURL = o => Q.site.url + routeParts(o);
+const hrefFor = sec => ROUTE === 'path' ? BASE + routeParts({sec}) : ROUTE === 'hash' ? '#' + routeParts({sec}) : '#' + (sec || 'top');
 function syncURL(){
   if (!ROUTE) return;
   try {ROUTE === 'path' ? history.replaceState(null, '', BASE + routeParts() + location.search) : history.replaceState(null, '', '#' + routeParts())} catch (e) {}
@@ -1171,7 +1216,6 @@ function elLabel(e){
 function renderCover(){
   const c = C(), e = c.election, hasDate = !!e.date, t = hasDate ? new Date(e.date).getTime() : null, past = hasDate && Date.now() >= t;
   const els = Q.countries[S.c].elections || [], v = c.vote, ballots = (v.ballots || []).slice(0, 6), fkey = S.c + ':' + (c.el ? c.el.id : ''), front = Math.min(S.front[fkey] || 0, Math.max(0, ballots.length - 1));
-  const strip = Object.values(Q.countries).map(x => {const pe = pickEl(x) || {short: x.election.name, election: x.election}; return `<button data-cty="${x.code}" class="${x.code === S.c ? 'on' : ''}"><b>${esc(x.name)}</b><span>${esc(elLabel(pe))}</span></button>`}).join('');
   /* road: dated notes plus the vote itself, at true time scale */
   const dated = (c.notes || []).filter(n => n.d).map(n => ({...n, at: new Date(n.d + 'T12:00:00').getTime()}));
   const end = hasDate ? t : new Date((e.expected || '2029') + '-01-01T00:00:00').getTime();
@@ -1181,7 +1225,7 @@ function renderCover(){
   const road = `<div class="road" aria-hidden="true"><i class="done" style="width:${pos(Math.min(now, t1))}"></i>
       ${dated.map(n => `<b class="${n.at < now ? 'p' : ''}${n === nextAt ? ' nx' : ''}" style="left:${pos(n.at)}"></b>${n.l ? `<em class="lb ${n.at < now ? 'p' : ''}${n === nextAt ? ' nx' : ''}" data-p="${pos(n.at)}" style="left:${pos(n.at)}">${esc(n.l)}</em>` : ''}`).join('')}
       <span class="today ${al(now)}" style="left:${pos(now)}"><em>Today</em></span><span class="vote ${past ? 'p' : ''}" style="left:${pos(end)}"></span><em class="lb v" data-p="${pos(end)}" style="left:${pos(end)}">${hasDate ? 'Vote, ' + esc(dshort(e.date)) : 'Vote, ' + esc(e.expected || '')}</em></div>`;
-  const list = [...dated.sort((a, b) => a.at - b.at), ...(c.notes || []).filter(n => !n.d)].map(n => `<li class="${n.d ? (n.at < now ? 'p' : '') + (n === nextAt ? ' nx' : '') : 'u'}">${n.d ? `<b>${esc(dshort(n.d + 'T12:00:00'))}</b>` : '<b></b>'}<span>${esc(n.t)}${badge(n)}${n.source ? ` <a class="nsrc" href="${esc(n.source.url)}" target="_blank" rel="noopener" title="${esc(n.source.t)}">Source</a>` : ''}</span></li>`).join('');
+  const items = [...dated.sort((a, b) => a.at - b.at), ...(c.notes || []).filter(n => !n.d)], li = n => `<li class="${n.d ? (n.at < now ? 'p' : '') + (n === nextAt ? ' nx' : '') : 'u'}">${n.d ? `<b>${esc(dshort(n.d + 'T12:00:00'))}</b>` : '<b></b>'}<span>${esc(n.t)}${badge(n)}${n.source ? ` <a class="nsrc" href="${esc(n.source.url)}" target="_blank" rel="noopener" title="${esc(n.source.t)}">Source</a>` : ''}</span></li>`;
   const big = !hasDate ? `<div class="big"><b>${esc(e.expected || '?')}</b><span>Date not set yet</span></div>`
     : past ? `<div class="big"><b id="cd-d">${daysBetween(t, now)}</b><span>days since<br>the vote</span></div><div class="when">Polls opened ${esc(fmtLocal(e.date, c.tz))}</div>`
     : `<div class="big" role="timer" aria-label="Time until polls open"><b id="cd-d">0</b><span>days to<br>the vote<i id="cd-hms">00:00:00</i></span></div>
@@ -1195,8 +1239,8 @@ function renderCover(){
       ${big}
     </div>
     <figure class="h-pic"><div class="fig fan" id="fan" role="img" aria-label="${esc((v.ballotsTitle || 'Your ballots') + ': ' + ballots.map(b => b.b).join(', '))}"><svg></svg></div>${v.ballotsStatus ? `<p class="h-tbc">Ballots${badge({status: v.ballotsStatus})}</p>` : ''}</figure>
-    <div class="h-road"><h2>Key dates</h2>${road}<ol class="ms">${list}</ol>${srcLine(e.source)}</div>
-    <div class="strip" role="group" aria-label="Switch country">${strip}</div>
+    <nav class="tiles" aria-label="What do you need?">${pagesShown().map(p => `<a class="tile" data-page="${p.id}" data-go="${pageSecs(p)[0]}" href="${esc(hrefFor(pageSecs(p)[0]))}"><svg class="ic" aria-hidden="true"><use href="#i-${p.icon}"/></svg><b>${esc(p.title)}</b><span>${esc(p.blurb)}</span></a>`).join('')}</nav>
+    <div class="h-road"><h2>Key dates</h2>${road}${nextAt ? `<ol class="ms one">${li(nextAt)}</ol>` : ''}${items.length > (nextAt ? 1 : 0) ? `<details class="alld"><summary>All dates (${items.length})</summary><ol class="ms">${items.map(li).join('')}</ol></details>` : ''}${srcLine(e.source)}</div>
   </div>`;
   drawHero(ballots, fkey); layoutRoad();
   clearInterval(tick);
@@ -1405,7 +1449,6 @@ function renderCandidates(){
   const c = C(), areas = [...new Set(c.candidates.map(x => x.area))], rows = candRows();
   $('#candidates .lede').textContent = c.candLede;
   $('#candidates .body').innerHTML = `
-    <div class="pipe">${Q.pipeline.map(p => `<div class="${p.on ? '' : 'off'}"><b>${esc(p.b)}</b>${esc(p.s)}</div>`).join('')}</div>
     ${areas.length > 1 ? `<div class="tabs" role="group" aria-label="Filter by area">${['all', ...areas].map(a => `<button data-carea="${esc(a)}" aria-pressed="${S.candArea === a}">${a === 'all' ? 'All' : esc(a)}</button>`).join('')}</div>` : ''}
     <div class="field search"><label for="candQ">Search by name</label><input id="candQ" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. ${esc(c.candidates[0].name.split(' ').pop())}" value="${esc(S.candQ)}"></div>
     <p class="small" id="candCount" aria-live="polite" style="margin:-4px 0 10px"></p>
@@ -1418,9 +1461,11 @@ function renderCandidates(){
         ${srcLine(x.source)}</div></div>`}).join('')}</div>
     <div id="candMore"></div>
     <div class="empty" id="candNone" hidden></div>
-    <details class="more card" style="margin-top:12px"><summary>Export for openAfrica (CSV)</summary><pre class="box">${esc(csv())}</pre><div class="btns"><button class="btn" data-copy="csv">Copy CSV</button></div>
-      <p class="small">openAfrica is Code for Africa's open data portal. The dataset is proposed, not yet published.</p></details>
-    <details class="more card" style="margin-top:8px"><summary>Export for Wikidata (QuickStatements)</summary><pre class="box">${esc(quickstatements())}</pre><div class="btns"><button class="btn" data-copy="qs">Copy QuickStatements</button></div>
+    <details class="more card" style="margin-top:12px"><summary>How this list is made, and the open-data exports</summary>
+      <div class="pipe">${Q.pipeline.map(p => `<div class="${p.on ? '' : 'off'}"><b>${esc(p.b)}</b>${esc(p.s)}</div>`).join('')}</div>
+      <h3 style="margin-top:6px">Export for openAfrica (CSV)</h3><pre class="box">${esc(csv())}</pre><div class="btns"><button class="btn" data-copy="csv">Copy CSV</button></div>
+      <p class="small">openAfrica is Code for Africa's open data portal. The dataset is proposed, not yet published.</p>
+      <h3 style="margin-top:18px">Export for Wikidata (QuickStatements)</h3><pre class="box">${esc(quickstatements())}</pre><div class="btns"><button class="btn" data-copy="qs">Copy QuickStatements</button></div>
       <p class="small">Existing items get claims added; people without an item get a new one. Every claim carries a reference URL (S854); gender is only added where a source states it. Nothing has been sent to Wikidata: run it in QuickStatements after an editor reviews it.</p></details>`;
   filterCands();
 }
@@ -1440,7 +1485,7 @@ function candContext(name){
 function renderNewsroom(){
   const c = C(), P = Q.pesacheck, N = Q.newsroom;
   const handles = c.candidates.flatMap(x => Object.entries(x.h || {}).filter(e => e[1]).map(([k, h]) => `${PLAT[k][0]}\t@${h}\t${x.name}`));
-  const pub = (c.checks || []).slice(0, 3), mine = S.queue.map((x, i) => ({...x, i})).filter(x => x.c === S.c);
+  const mine = S.queue.map((x, i) => ({...x, i})).filter(x => x.c === S.c);
   $('#newsroom .body').innerHTML = `
     <div class="card"><h3>Send a claim to PesaCheck</h3>
       <form id="claimForm"><div class="field"><label for="cl">What was claimed?</label><textarea id="cl" rows="3" required placeholder="Paste or type the claim as you saw it"></textarea></div>
@@ -1451,18 +1496,16 @@ function renderNewsroom(){
       <p class="small">Opens WhatsApp with your claim written out, addressed to PesaCheck's tip-line, ${esc(P.tiplineShow)}. Attach a screenshot or link before you press send.</p>
       ${srcLine(P.source, 'Tip-line')}</div>
     ${mine.length ? `<div class="card" style="margin-top:12px"><h3>Claims you sent from this phone</h3><div class="mine">${mine.map(x => `<div class="tk">${esc(x.claim)}<div class="small">${esc(x.where)}${x.who ? ' · ' + esc(x.who) : ''} · ${esc(x.at)}</div><button data-del="${x.i}">Remove from this list</button></div>`).join('')}</div>
-      <p class="small">Kept on this phone only. If PesaCheck publishes a check, it appears in the grid above.</p></div>` : ''}
-    <h3 style="margin-top:18px">What happens next</h3><p class="small" style="margin:2px 0 0">Steps 2 and 3 are how the proposed election desk would work.${badge({status: 'tbc'})}</p>
-    <ol class="steps">${N.steps.map(x => `<li><div><b>${esc(x.b)}</b><p>${esc(x.p)}</p></div></li>`).join('')}</ol>
-    <h3 style="margin-top:18px">Recently published</h3>
-    ${pub.length ? `<div class="mine">${pub.map(f => `<div class="tk"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a><div class="small">${esc(f.verdict)} · ${esc(f.pub)} · ${esc(f.date)}</div></div>`).join('')}</div>` : `<div class="empty">No checks for ${esc(c.name)} linked yet.</div>`}
-    <div class="btns">${joinBtn()}</div>
-    <div class="card" style="margin-top:14px"><h3>From the candidate database</h3>
+      <p class="small">Kept on this phone only. If PesaCheck publishes a check, it appears under Fact-checks.</p></div>` : ''}
+    <details class="more card" style="margin-top:12px"><summary>How the election desk would work (proposed)</summary>
+      <h3 style="margin-top:12px">What happens next</h3><p class="small" style="margin:2px 0 0">Steps 2 and 3 are how the proposed election desk would work.${badge({status: 'tbc'})}</p>
+      <ol class="steps">${N.steps.map(x => `<li><div><b>${esc(x.b)}</b><p>${esc(x.p)}</p></div></li>`).join('')}</ol>
+      <h3 style="margin-top:18px">From the candidate database</h3>
       <p class="small" style="margin:4px 0 0">Pick a candidate in the form and their party, office, Wikidata ID and verified accounts go to PesaCheck with your claim. The same accounts make up the desk's watchlist.</p>
       <div class="ctx" style="margin-top:10px"><div><b>${c.candidates.length}</b><span>candidates in the form</span></div><div><b>${handles.length}</b><span>accounts on the watchlist${handles.length ? ': ' + Object.keys(PLAT).map(k => [k, c.candidates.filter(x => x.h?.[k]).length]).filter(e => e[1]).map(([k, n]) => `${n} ${PLAT[k][0]}`).join(', ') : ''}</span></div></div>
-      <div class="wl">${c.candidates.filter(x => Object.values(x.h || {}).some(Boolean)).map(x => `<div><b>${esc(x.name)}</b>${Object.keys(PLAT).filter(k => x.h?.[k]).map(k => `<a href="${esc(PLAT[k][1](x.h[k]))}" target="_blank" rel="noopener">${PLAT[k][0]} @${esc(x.h[k])}</a>`).join('')}</div>`).join('') || '<p class="small">No verified accounts yet for this country.</p>'}</div></div>
-    <details class="more card" style="margin-top:8px"><summary>Watchlist as text, for monitoring tools (${handles.length})</summary><pre class="box">${esc(handles.join('\n') || 'No verified handles yet.')}</pre><div class="btns"><button class="btn" data-copy="watch">Copy watchlist</button></div></details>
-    <details class="more card" style="margin-top:8px"><summary>How the pop-up desk runs (proposed)</summary><div class="list" style="margin-top:10px">${N.roles.map(r => `<div><h3>${esc(r.b)}</h3><p style="margin:5px 0 0">${esc(r.p)}</p></div>`).join('')}</div></details>`;
+      <div class="wl">${c.candidates.filter(x => Object.values(x.h || {}).some(Boolean)).map(x => `<div><b>${esc(x.name)}</b>${Object.keys(PLAT).filter(k => x.h?.[k]).map(k => `<a href="${esc(PLAT[k][1](x.h[k]))}" target="_blank" rel="noopener">${PLAT[k][0]} @${esc(x.h[k])}</a>`).join('')}</div>`).join('') || '<p class="small">No verified accounts yet for this country.</p>'}</div>
+      <p class="small" style="margin:14px 0 6px"><b>Watchlist as text, for monitoring tools (${handles.length})</b></p><pre class="box">${esc(handles.join('\n') || 'No verified handles yet.')}</pre><div class="btns"><button class="btn" data-copy="watch">Copy watchlist</button></div>
+      <h3 style="margin-top:18px">Who does what</h3><div class="list" style="margin-top:10px">${N.roles.map(r => `<div><h3>${esc(r.b)}</h3><p style="margin:5px 0 0">${esc(r.p)}</p></div>`).join('')}</div></details>`;
 }
 
 /* ---------- prebunking micro-course: any election, any country ---------- */
@@ -1501,11 +1544,11 @@ function renderFooter(){
     <p style="opacity:.88;max-width:62ch">${esc(F.civic)}</p>
     ${joinBtn()}
     <div class="logos">${F.logos.map(l => `<a class="${l.tall ? 'tall' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(l.name)}" title="${esc(l.name)}">${l.svg || `<span class="tx">${esc(l.name)}</span>`}</a>`).join('')}</div>
-    <div class="fcols">${F.cols.map(x => `<div><h3>${esc(x.b)}</h3><p>${esc(x.p)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.link)}</a></p>` : ''}</div>`).join('')}</div>
+    <details class="about"><summary>About Plus, Code for Africa and the partners</summary><div class="fcols">${F.cols.map(x => `<div><h3>${esc(x.b)}</h3><p>${esc(x.p)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.link)}</a></p>` : ''}</div>`).join('')}</div></details>
     <p class="fine">${esc(F.fine)}</p></div>`;
 }
 
-function centerTabs(){document.querySelectorAll('.tabs').forEach(t => {const b = t.querySelector('[aria-pressed=true]'); if (b) t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2})}
+function centerTabs(){document.querySelectorAll('.tabs').forEach(t => {const b = t.querySelector('[aria-pressed=true],[aria-current=page]'); if (b) t.scrollLeft = b.offsetLeft - t.offsetLeft - (t.clientWidth - b.offsetWidth) / 2})}
 function elNotes(){
   const x = Q.countries[S.c], c = C(), base = (x.elections || []).find(e => e.election === x.election), show = base && c.el && c.el !== base;
   ['promises', 'checks', 'candidates'].forEach(id => {
@@ -1649,7 +1692,34 @@ function drawDisc(ballots, key, play){
   heroMount(build);
 }
 
-function renderAll(){renderBar(); renderCover(); renderAsk(); renderVote(); renderChambers(); renderHistory(); renderPromises(); renderChecks(); renderCandidates(); renderNewsroom(); renderPrebunk(); renderFooter(); elNotes(); centerTabs(); syncURL(); document.title = `${C().name}: know before you vote · election.watch by Plus`}
+function renderAll(){renderBar(); renderCover(); renderAsk(); renderVote(); renderChambers(); renderHistory(); renderPromises(); renderChecks(); renderCandidates(); renderNewsroom(); renderPrebunk(); renderFooter(); elNotes(); syncURL(); showPage()}
+/* home shows the cover with its tiles; a page shows one section, topped by the way home (naming the election, since the
+   cover is gone) and, on pages with more than one section, the others as tabs */
+function showPage(moved){
+  const pg = S.sec ? pageOf(S.sec) : null, c = C(), e = c.election;
+  document.body.dataset.view = pg ? pg.id : 'home';
+  $('#top').hidden = !!pg; const ct = $('#clothTop'); if (ct) ct.hidden = !!pg;
+  document.querySelectorAll('main > section.band').forEach(x => {x.hidden = x.id !== S.sec});
+  $('.brand').href = hrefFor(null);
+  $('#nav').innerHTML = pagesShown().map(p => `<a href="${esc(hrefFor(pageSecs(p)[0]))}" data-go="${pageSecs(p)[0]}" data-page="${p.id}"${pg === p ? ' class="on" aria-current="page"' : ''}>${esc(p.title)}</a>`).join('');
+  if (pg){
+    const x = $('#' + S.sec), secs = pageSecs(pg); let row = x.querySelector('.crumb');
+    if (!row){row = document.createElement('div'); row.className = 'crumb'; x.querySelector('.wrap').prepend(row)}
+    row.innerHTML = `<a class="home" href="${esc(hrefFor(null))}" data-go=""><span aria-hidden="true">‹ </span>${esc(c.name)} · ${esc(e.name)}${c.el ? `<small>${esc(elLabel(c.el))}</small>` : ''}</a>
+      ${secs.length > 1 ? `<div class="tabs sub" role="group" aria-label="${esc(pg.title)}">${secs.map(k => `<a href="${esc(hrefFor(k))}" data-go="${k}" aria-current="${k === S.sec ? 'page' : 'false'}">${esc(SEC[k][1])}</a>`).join('')}</div>` : ''}`;
+  }
+  document.title = `${c.name}: ${pg ? SEC[S.sec][1] : 'know before you vote'} · election.watch by Plus`;
+  centerTabs(); layoutRoad();
+  if (moved){scrollTo(0, 0); const h = pg ? $('#' + S.sec + ' h2') : $('#cover h1'); if (h){h.tabIndex = -1; h.focus({preventScroll: true})}}
+}
+function goTo(sec){
+  sec = sec && onPage(sec) ? sec : null;
+  if (sec === S.sec){scrollTo(0, 0); return}
+  S.sec = sec;
+  if (ROUTE) try {history.pushState(null, '', hrefFor(sec))} catch (e) {}
+  showPage(true);
+}
+addEventListener('popstate', () => {S.sec = null; readRoute(); renderAll()});
 function setCountry(code){if (!Q.countries[code]) return; S.c = code; S.hist = 'all'; S.party = 'all'; S.candArea = 'all'; S.candQ = ''; S.more = {}; store.set('c', code); renderAll()}
 
 document.addEventListener('input', e => {
@@ -1666,6 +1736,8 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('submit', e => {if (e.target.id === 'claimForm'){e.preventDefault(); $('#sendClaim').click()}});
 document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button)){e.preventDefault(); goTo(g.dataset.go || null); return}
   const send = e.target.closest('#sendClaim');
   if (send){
     const claim = $('#cl').value.trim();
@@ -1697,10 +1769,8 @@ document.addEventListener('click', e => {
   else if (d.del){S.queue.splice(+d.del, 1); store.set('queue', S.queue); renderNewsroom()}
 });
 /* sections switched off in data.js (site.hide) leave the page and the menu before anything renders */
-(Q.site.hide || []).forEach(id => {document.getElementById(id)?.remove(); document.querySelector(`.nav a[href="#${id}"]`)?.remove()});
-const navLinks = [...document.querySelectorAll('.nav a')];
-const io = new IntersectionObserver(es => es.forEach(en => {if (en.isIntersecting){navLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id)); const on = navLinks.find(a => a.classList.contains('on')), nav = $('.nav'); if (on){const r = on.getBoundingClientRect(), n = nav.getBoundingClientRect(); nav.scrollTo({left: nav.scrollLeft + r.left - n.left - n.width / 2 + r.width / 2, behavior: 'smooth'})}}}), {rootMargin: '-45% 0px -50% 0px'});
-document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
+/* sections switched off in data.js (site.hide) leave the page before anything renders; tiles, menu and tabs skip them */
+(Q.site.hide || []).forEach(id => document.getElementById(id)?.remove());
 readRoute();
 renderAll();
 matchMedia('(max-width: 520px)').addEventListener('change', renderBar);
