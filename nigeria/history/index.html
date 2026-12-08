@@ -11,7 +11,7 @@
 <meta name="ew-route" content="path">
 <meta property="og:site_name" content="election.watch"><meta property="og:type" content="website">
 <meta name="description" content="Know before you vote. Countdown, how to vote, who's who (candidates, promises, the chamber and past results), what's true (fact-checks and tricks to spot) and a WhatsApp line to send a claim to the fact-checkers. A Plus and Code for Africa prototype with PesaCheck.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23221FC4'/%3E%3Crect x='10' width='10' height='30' fill='%230D0B52'/%3E%3Crect y='12' width='10' height='6' fill='%23FFC53D'/%3E%3Crect x='20' y='12' width='10' height='6' fill='%23D81F27'/%3E%3Cpath d='M8.5 8.5l13 13M21.5 8.5l-13 13' stroke='%23FFC53D' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23141414'/%3E%3Crect x='10' width='10' height='30' fill='%233B3832'/%3E%3Crect y='12' width='10' height='6' fill='%23FFD43B'/%3E%3Crect x='20' y='12' width='10' height='6' fill='%23D81F27'/%3E%3Cpath d='M8.5 8.5l13 13M21.5 8.5l-13 13' stroke='%23FFD43B' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -20,96 +20,48 @@
 VOICE   plain, calm and civic: a public notice that tells you what to do and what to ask, never who to vote for
 IDEA    the ballot papers you will be handed, shown before the day: the cover posts this election's ballots into a ballot box beside a giant day count
 PATTERN the ballot weave: strip-woven cloth (each strip sewn to the next) carrying the marks a voter makes, X, tick, inked dot, tally, polling-day diamond; bold as the cloth band under the cover and over the footer, quiet as a row of X and dot between sections and a woven edge on the menubar
-PICTURE the cobalt cover: a hand-drawn ballot box on a white disc, the chosen ballot standing in its slot with an X; it leans towards the mouse and hops, and a tap posts the ballot
-COLOUR  Plus cobalt #221FC4 as the flat ground, indigo night #0D0B52 for the footer and deep strips, marigold #FFC53D, mineral off-white paper, signal red for alerts and the one pen mark, a warm yellow for the next date, WhatsApp green only on Join
+PICTURE the newsprint cover: a hand-drawn black ballot box on a highlighter-yellow disc, the chosen ballot standing in its slot with an X; it leans towards the mouse and hops, and a tap posts the ballot
+COLOUR  "Notice" (his pick of three, 8 Dec 2026): black ink on newsprint, like a printed public notice, so it reads in full sun; highlighter yellow for the next date and for Send a claim, the one place that asks the reader to act; signal red for alerts and the one pen mark; WhatsApp green only on Join; Plus cobalt only on the Plus mark
 TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible for everything you read; LAYOUT one 760px column, bands full-bleed
 */
 :root{color-scheme:light dark;
-  --paper:light-dark(#F4F5F1,#0B1220);--card:light-dark(#FFFFFF,#131C2E);--ink:light-dark(#0F141C,#E9EDF3);
-  --muted:light-dark(#4B5462,#A3AEC0);--line:light-dark(rgba(15,20,28,.14),rgba(233,237,243,.15));
-  --cobalt:light-dark(#221FC4,#8C94FF);--cobalt-deep:light-dark(#18169A,#1B2160);--cobalt-soft:light-dark(#E6E6FB,#1A2150);
-  --on-cobalt:light-dark(#FFFFFF,#0B1220);--cover:light-dark(#221FC4,#1C1A9E);--signal:light-dark(#D81F27,#FF6B70);--signal-soft:light-dark(#FBE3E4,#3A1A1F);
+  --paper:light-dark(#F2EEE3,#121212);--card:light-dark(#FFFFFF,#1D1D1B);--ink:light-dark(#111111,#F2EEE3);
+  --muted:light-dark(#4F4A40,#B8B1A2);--line:light-dark(rgba(17,17,17,.2),rgba(242,238,227,.18));
+  --accent:light-dark(#111111,#FFD43B);--accent-soft:light-dark(#D2CAB4,#45402C);--on-accent:light-dark(#FFD43B,#111111);
+  /* reserved: these carry meaning (alert, done, in progress, sample, WhatsApp) and the Plus mark keeps its own cobalt */
+  --signal:light-dark(#D81F27,#FF6B70);--signal-soft:light-dark(#FBE3E4,#3A1A1F);
   --ok:light-dark(#1E7A4A,#6FCF97);--ok-soft:light-dark(#DCEFE3,#15311F);--warn:light-dark(#8A5A00,#E8B55A);--warn-soft:light-dark(#F6EACF,#3A2E14);
-  --wa:#25D366;--wa-ink:#06301B;--sample:light-dark(#8A5A00,#E8B55A);
-  /* palette tokens: everything a palette may change. --signal, --ok, --warn, their soft pairs and WhatsApp green are
-     reserved and never change with the palette; neither does --plus, the Plus mark's cobalt */
-  --plus:light-dark(#221FC4,#8C94FF);--cover-ink:#FFFFFF;--cover-hi:#FFC53D;--cover-hi-ink:var(--cover);
-  --foot:#0D0B52;--foot-ink:#F4F5F1;--foot-line:rgba(255,255,255,.2);--claim-ink:#FFFFFF;
-  --g-vote:light-dark(#FFF0C4,#231C0A);--g-cand:light-dark(#E5F1EA,#0E2118);--g-prom:light-dark(#F4F5F1,#0B1220);--g-cham:light-dark(#FFFFFF,#101A2C);
-  --g-hist:light-dark(#E7E7FB,#15193F);--g-checks:light-dark(#FCE9E2,#28160F);--g-pre:light-dark(#F1EAFA,#1C1531);--g-claim:light-dark(#0D0B52,#1A1763);
-  --w-c:#221FC4;--w-n:#0D0B52;--w-g:#FFC53D;--w-r:#D81F27;--w-p:#F4F5F1;
-  --bb-disc:#FFFFFF;--bb-front:#221FC4;--bb-side:#0D0B52;--bb-lid:#F4F5F1;--bb-ln:#0D0B52;--bb-em:#FFC53D;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF;
-  --cover-mark:var(--cover-hi);--cover-hi-text:var(--cover-hi);--tile-edge:transparent;--claim-scheme:dark;
-  --display:"Archivo",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* ---------- three palettes to choose from (8 Dec 2026, prototype) ----------
-   "Now" is the palette above, with no data-palette attribute. A, B and C replace it whole: inks, accent, cover, the four
-   page grounds, the weave, the ballot box and the footer. In A, B and C a page keeps one ground across its tabs, and the
-   tiles and menu chips carry a thin edge so a tile never melts into the cover; the soft tint (meter track, progress bar,
-   labels) sits a step away from every page ground so it never vanishes into one. The reserved colours (signal, ok, warn,
-   WhatsApp green) and the Plus mark never change. A switcher at the bottom of the page sets the attribute. */
-@property --claim-band{syntax:'<color>';inherits:true;initial-value:transparent}
-:root[data-palette]{--claim-band:var(--g-claim);--g-prom:var(--g-cand);--g-cham:var(--g-cand);--g-hist:var(--g-cand);--g-pre:var(--g-checks)}
-:root[data-palette] #newsroom{--ground:var(--claim-band)}
-:root[data-palette] .nav a:not(.on){box-shadow:inset 0 0 0 1px var(--line)}
-/* A, Cobalt: Plus cobalt as the only colour, in four steps from white to night */
-:root[data-palette=a]{
-  --paper:light-dark(#F6F7FF,#0B1022);--card:light-dark(#FFFFFF,#141B36);--ink:light-dark(#0E1230,#E9EBFB);--muted:light-dark(#4A4F72,#A8AED0);
-  --line:light-dark(rgba(14,18,48,.14),rgba(233,235,251,.16));
-  --cobalt:light-dark(#221FC4,#A9AEFF);--cobalt-soft:light-dark(#B3B8F5,#303A8C);--on-cobalt:light-dark(#FFFFFF,#0B1022);
-  --cover:light-dark(#221FC4,#1C1A9E);--cover-ink:#FFFFFF;--cover-hi:#B4B8FF;--cover-hi-ink:#14127A;--tile-edge:rgba(255,255,255,.5);
-  --foot:#0D0B52;--foot-ink:#EEF0FF;--claim-ink:#FFFFFF;
-  --g-vote:light-dark(#FFFFFF,#121A3A);--g-cand:light-dark(#E4E6FF,#1A2150);--g-checks:light-dark(#C9CDFF,#252D70);--g-claim:light-dark(#0D0B52,#221FC4);
-  --w-c:#221FC4;--w-n:#0D0B52;--w-g:#B4B8FF;--w-r:#D81F27;--w-p:#FFFFFF;
-  --bb-disc:#FFFFFF;--bb-front:#221FC4;--bb-side:#0D0B52;--bb-lid:#E4E6FF;--bb-ln:#0D0B52;--bb-em:#B4B8FF;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF}
-/* B, Indelible: the violet of the ink that marks a voter's finger, with a rose highlight */
-:root[data-palette=b]{
-  --paper:light-dark(#FAF7FD,#120B1F);--card:light-dark(#FFFFFF,#1D1430);--ink:light-dark(#1A1023,#EEE8F7);--muted:light-dark(#584B68,#B4A8C9);
-  --line:light-dark(rgba(26,16,35,.14),rgba(238,232,247,.16));
-  --cobalt:light-dark(#5B21B6,#C9B0FF);--cobalt-soft:light-dark(#DCCCFA,#3D2A66);--on-cobalt:light-dark(#FFFFFF,#120B1F);
-  --cover:light-dark(#3A1478,#2A0E5C);--cover-ink:#FFFFFF;--cover-hi:#FF9ACB;--cover-hi-ink:#3A1478;--tile-edge:rgba(255,255,255,.45);
-  --foot:#2A0E5C;--foot-ink:#F5EFFF;--claim-ink:#FFFFFF;
-  --g-vote:light-dark(#EEE6FF,#1F1638);--g-cand:light-dark(#FFFFFF,#17102A);--g-checks:light-dark(#FFE4F1,#2E1527);--g-claim:light-dark(#2A0E5C,#4B1D8F);
-  --w-c:#4B1D8F;--w-n:#2A0E5C;--w-g:#FF9ACB;--w-r:#D81F27;--w-p:#FAF7FD;
-  --bb-disc:#FFFFFF;--bb-front:#4B1D8F;--bb-side:#2A0E5C;--bb-lid:#EEE6FF;--bb-ln:#2A0E5C;--bb-em:#FF9ACB;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF}
-/* C, Notice: black on newsprint, like a printed public notice, with highlighter yellow for the next date and for
-   "Send a claim"; it reads in full sun */
-:root[data-palette=c]{
-  --paper:light-dark(#F2EEE3,#121212);--card:light-dark(#FFFFFF,#1D1D1B);--ink:light-dark(#111111,#F2EEE3);--muted:light-dark(#4F4A40,#B8B1A2);
-  --line:light-dark(rgba(17,17,17,.2),rgba(242,238,227,.18));
-  --cobalt:light-dark(#111111,#FFD43B);--cobalt-soft:light-dark(#D2CAB4,#45402C);--on-cobalt:light-dark(#FFD43B,#111111);
+  --wa:#25D366;--wa-ink:#06301B;--sample:light-dark(#8A5A00,#E8B55A);--plus:light-dark(#221FC4,#8C94FF);
+  /* the cover, its tiles' edge and the footer */
   --cover:light-dark(#F2EEE3,#161616);--cover-ink:light-dark(#111111,#F2EEE3);--cover-hi:#FFD43B;--cover-hi-ink:#111111;
   --cover-mark:light-dark(#111111,#FFD43B);--cover-hi-text:light-dark(#111111,#FFD43B);--tile-edge:light-dark(#111111,rgba(242,238,227,.45));
-  --foot:#141414;--foot-ink:#F2EEE3;
-  --g-vote:light-dark(#FFFFFF,#1E1E1C);--g-cand:light-dark(#E3DDCD,#282620);--g-checks:light-dark(#FFF1B3,#2E2914);
+  --foot:#141414;--foot-ink:#F2EEE3;--foot-line:rgba(255,255,255,.2);
+  /* the four page grounds: How to vote, Who's who, What's true, Send a claim */
+  --g-vote:light-dark(#FFFFFF,#1E1E1C);--g-who:light-dark(#E3DDCD,#282620);--g-true:light-dark(#FFF1B3,#2E2914);
   --g-claim:#FFD43B;--claim-ink:#111111;--claim-scheme:light;
+  /* the weave's five strip colours, and the ballot box */
   --w-c:#141414;--w-n:#3B3832;--w-g:#FFD43B;--w-r:#D81F27;--w-p:#F2EEE3;
-  --bb-disc:#FFD43B;--bb-front:#141414;--bb-side:#3B3832;--bb-lid:#F2EEE3;--bb-ln:#141414;--bb-em:#FFD43B;--bb-x:#D81F27;--bb-mk:#F2EEE3;--bb-paper:#FFFFFF}
-/* C in dark mode: "Send a claim" turns black with yellow type rather than a yellow page in the dark */
-:root[data-palette=c][data-theme=dark]{--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}
-@media(prefers-color-scheme:dark){:root[data-palette=c]:not([data-theme=light]){--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}}
-/* the switcher: fixed colours of its own, so it reads the same over every palette */
-.pal{position:fixed;left:8px;bottom:8px;z-index:40;display:flex;align-items:center;gap:2px;background:#111;color:#fff;padding:3px;font:700 13px/1 var(--body);
-  box-shadow:0 2px 10px rgba(0,0,0,.25);color-scheme:light}
-.pal span{padding:0 7px 0 6px;font-weight:400;opacity:.8}
-.pal button{border:0;background:transparent;color:#fff;min-width:38px;min-height:36px;padding:0 8px;cursor:pointer;font:inherit}
-.pal button[aria-pressed=true]{background:#fff;color:#111}
-.pal button:focus-visible{outline:2px solid #FFD43B;outline-offset:-2px}
-body.has-pal{padding-bottom:56px}
+  --bb-disc:#FFD43B;--bb-front:#141414;--bb-side:#3B3832;--bb-lid:#F2EEE3;--bb-ln:#141414;--bb-em:#FFD43B;--bb-x:#D81F27;--bb-mk:#F2EEE3;--bb-paper:#FFFFFF;
+  --display:"Archivo",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* in dark mode "Send a claim" turns black with yellow type, rather than a yellow page in the dark */
+:root[data-theme=dark]{--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--body);overflow-x:clip}
-a{color:var(--cobalt);text-underline-offset:2px}
+a{color:var(--accent);text-underline-offset:2px}
 button,select,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 .band{padding:40px 0 38px;position:relative}
-/* section grounds (8 Dec 2026): every section has its own ground, so a reader on a phone can tell where one ends and
-   the next begins. "Send a claim", the one place that asks the reader to act, is the dark band (its inks flip with
-   color-scheme). The four pages carry the ground of their first section on their menu chip and home tile. */
-#vote{--ground:var(--g-vote)}#candidates{--ground:var(--g-cand)}#promises{--ground:var(--g-prom)}#chambers{--ground:var(--g-cham)}
-#history{--ground:var(--g-hist)}#checks{--ground:var(--g-checks)}#prebunk{--ground:var(--g-pre)}#newsroom{--ground:var(--g-claim);color-scheme:var(--claim-scheme)}
-[data-page=vote]{--ground:var(--g-vote)}[data-page=who]{--ground:var(--g-cand)}[data-page=true]{--ground:var(--g-checks)}[data-page=claim]{--ground:var(--g-claim)}
+/* page grounds (8 Dec 2026): each of the four pages has its own ground, kept across its tabs, and its menu chip and home
+   tile wear it, so the menu is also a colour key; chips and tiles carry a thin edge so none melts into what is behind it.
+   "Send a claim", the one place that asks the reader to act, is highlighter yellow (black with yellow type in dark mode). */
+#vote{--ground:var(--g-vote)}#candidates,#promises,#chambers,#history{--ground:var(--g-who)}#checks,#prebunk{--ground:var(--g-true)}
+#newsroom{--ground:var(--g-claim);color-scheme:var(--claim-scheme)}
+[data-page=vote]{--ground:var(--g-vote)}[data-page=who]{--ground:var(--g-who)}[data-page=true]{--ground:var(--g-true)}[data-page=claim]{--ground:var(--g-claim)}
+.nav a:not(.on){box-shadow:inset 0 0 0 1px var(--line)}
 .nav a[data-page=claim]:not(.on){color:var(--claim-ink);border-color:transparent}
 .band{background:var(--ground,var(--paper));color:var(--ink)}
 h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
@@ -132,7 +84,7 @@ h3{font-size:19px;font-weight:700}
 .ew .by{display:flex;align-items:center;gap:4px;font-size:12.5px;line-height:1;color:var(--muted);font-weight:700}
 .ew .by svg{width:12px;height:12px;color:var(--plus);flex:none}
 footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:inherit;opacity:.8;font-size:14px}footer .ew .by svg{color:currentColor;width:14px;height:14px}
-.ic{display:block;width:30px;height:30px;margin:0 0 8px;fill:none;stroke:var(--cobalt);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:block;width:30px;height:30px;margin:0 0 8px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .morebtn{margin:12px 0 4px}
 .cty{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:0;padding:0 28px 0 10px;height:44px;font-weight:700;font-size:15px;
   background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
@@ -227,7 +179,7 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 /* generic */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--card);padding:0 13px;min-height:40px;cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--cobalt);color:var(--on-cobalt);border-color:var(--cobalt)}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .field{display:grid;gap:5px;margin:12px 0}
 .field label{font-weight:700;font-size:15px}
 .field select,.field input,.field textarea{border:1px solid var(--line);background:var(--card);min-height:46px;padding:9px 11px;font-size:16px;border-radius:0;width:100%}
@@ -255,16 +207,16 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .ctx b{display:block;font-family:var(--display);font-size:20px;line-height:1.1}
 .ctx span{font-size:13px;color:var(--muted)}
 .q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);padding:13px 14px;cursor:pointer}
-.q input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--cobalt)}
+.q input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--accent)}
 .q p{margin:0;font-weight:700;font-size:16.5px;line-height:1.4}
 .q small{display:block;color:var(--muted);font-size:14px;margin-top:5px;font-weight:400}
-.q .who{display:inline-block;font-size:12.5px;margin-top:6px;padding:1px 6px;background:var(--cobalt-soft);color:var(--cobalt)}
+.q .who{display:inline-block;font-size:12.5px;margin-top:6px;padding:1px 6px;background:var(--accent-soft);color:var(--accent)}
 .q .who.no{background:var(--signal-soft);color:var(--signal)}
 
 /* how to vote */
 .steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);font-family:var(--display);font-weight:900;font-size:28px;color:var(--cobalt);line-height:1}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:900;font-size:28px;color:var(--accent);line-height:1}
 .steps b{display:block;font-size:17px}
 .steps p{margin:3px 0 0;color:var(--muted)}
 .ballots{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
@@ -280,7 +232,7 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .legend .num{margin-left:auto}
 .meter{margin:14px 0 4px}
 .meter .lab{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:4px}
-.meter .track{display:flex;height:22px;background:var(--cobalt-soft)}
+.meter .track{display:flex;height:22px;background:var(--accent-soft)}
 .meter .track i{display:block;height:100%}
 .hung{display:inline-block;font-weight:700;font-size:13px;padding:2px 7px;background:var(--warn-soft);color:var(--warn)}
 .maj{display:inline-block;font-weight:700;font-size:13px;padding:2px 7px;background:var(--ok-soft);color:var(--ok)}
@@ -304,14 +256,14 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .pr .party{font-weight:700}
 .pr blockquote{margin:0;font-size:16.5px;line-height:1.45}
 .st{font-size:12.5px;font-weight:700;padding:2px 7px;white-space:nowrap}
-.st.none{background:var(--cobalt-soft);color:var(--cobalt)}
+.st.none{background:var(--accent-soft);color:var(--accent)}
 .st.done{background:var(--ok-soft);color:var(--ok)}
 .st.prog{background:var(--warn-soft);color:var(--warn)}
 .st.bad{background:var(--signal-soft);color:var(--signal)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .fc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:14px}
 .fc .v{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:14px;padding:3px 8px;color:light-dark(#FFFFFF,#0B1220);background:var(--signal)}
-.fc .v.t{background:var(--ok)}.fc .v.m{background:var(--warn)}.fc .v.n{background:var(--cobalt);color:var(--on-cobalt)}
+.fc .v.t{background:var(--ok)}.fc .v.m{background:var(--warn)}.fc .v.n{background:var(--accent);color:var(--on-accent)}
 .fc h3{font-size:17px;line-height:1.25;font-stretch:100%}
 .fc .meta{margin-top:auto;font-size:13px;color:var(--muted)}
 .fc:hover h3{text-decoration:underline}
@@ -323,19 +275,19 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .cand .h a,.cand .h span{font-size:13px;border:1px solid var(--line);padding:2px 7px;text-decoration:none}
 .cand .h span{color:var(--muted);border-style:dashed}
 .pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0}
-.pipe div{border-top:4px solid var(--cobalt);padding:7px 0 0;font-size:13.5px}
+.pipe div{border-top:4px solid var(--accent);padding:7px 0 0;font-size:13.5px}
 .pipe div.off{border-color:var(--line);color:var(--muted)}
 .pipe b{display:block;font-size:14.5px}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .col{background:var(--card);border:1px solid var(--line);padding:9px;min-height:120px}
 .col h3{font-size:15px;margin-bottom:8px;font-stretch:100%}
 .tk{border:1px solid var(--line);padding:8px;margin-bottom:7px;font-size:14px;background:var(--paper)}
-.tk button{border:0;background:none;color:var(--cobalt);font-weight:700;padding:4px 0 0;cursor:pointer;min-height:32px}
+.tk button{border:0;background:none;color:var(--accent);font-weight:700;padding:4px 0 0;cursor:pointer;min-height:32px}
 .tk a{font-size:13px}
 
 /* prebunk */
 .course{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;margin:6px 0 14px}
-.prog{height:8px;background:var(--cobalt-soft);margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--cobalt)}
+.prog{height:8px;background:var(--accent-soft);margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--accent)}
 .lesson{background:var(--card);border:1px solid var(--line);padding:15px;display:grid;gap:9px}
 .lesson .tag{font-size:13px;color:var(--muted)}
 .lesson .ex{border-left:4px solid var(--signal);padding:8px 12px;background:var(--paper);font-size:15.5px}
@@ -412,11 +364,11 @@ footer .wa{margin-top:16px}
 .ws-c{stroke:var(--w-c)}.ws-n{stroke:var(--w-n)}.ws-g{stroke:var(--w-g)}.ws-r{stroke:var(--w-r)}.ws-p{stroke:var(--w-p)}
 .cloth svg{display:block;height:100%;width:auto;max-width:none}
 @media(min-width:760px){.cloth{height:64px}}
-.band::before{content:'';position:absolute;left:0;right:0;top:12px;height:12px;background:color-mix(in srgb,var(--cobalt) 40%,transparent);-webkit-mask:var(--seam) left center/24px 12px repeat-x;mask:var(--seam) left center/24px 12px repeat-x}
+.band::before{content:'';position:absolute;left:0;right:0;top:12px;height:12px;background:color-mix(in srgb,var(--accent) 40%,transparent);-webkit-mask:var(--seam) left center/24px 12px repeat-x;mask:var(--seam) left center/24px 12px repeat-x}
 .cloth+.band::before{display:none}
 .bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:4px;background:repeating-linear-gradient(90deg,var(--w-c) 0 44px,var(--w-g) 44px 50px,var(--w-c) 50px 80px,var(--w-n) 80px 112px,var(--w-r) 112px 116px,var(--w-n) 116px 144px,var(--w-g) 144px 150px)}
 
-/* the cover picture: the ballot box on a white disc */
+/* the cover picture: the ballot box on a highlighter-yellow disc */
 .fan .bb-disc{fill:var(--bb-disc)}.fan .bb-sh,.fan .bb-side,.fan .bb-slot{fill:var(--bb-side)}.fan .bb-front{fill:var(--bb-front)}.fan .bb-lid{fill:var(--bb-lid)}.fan .bb-paper{fill:var(--bb-paper)}
 .fan .bb-ln{fill:none;stroke:var(--bb-ln);stroke-width:var(--sw,2.4px);stroke-linecap:round;stroke-linejoin:round}
 .fan .bb-ln.thin{stroke-width:calc(var(--sw,2.4px) * .62)}
@@ -429,13 +381,6 @@ footer .wa{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.fan .bb-tilt,.fan .bb-sh{transition:none}}
 
 </style>
-<script>
-/* colour palette, a prototype choice until one is picked: ?palette=a, b or c in the address, else the last one chosen on
-   this device; none means "Now". Set before the page paints, so it never flashes */
-(function(){var p=null;try{p=new URLSearchParams(location.search).get('palette')}catch(e){}
-if(p==null){try{p=JSON.parse(localStorage.getItem('qfyc.palette'))}catch(e){}}
-if(/^[abc]$/.test(p||''))document.documentElement.setAttribute('data-palette',p)})();
-</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M10 9.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.3"/><path d="M12 14.6v.1"/></symbol><symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M8.5 11V4h7v7"/><path d="M10.5 7.4l1.2 1.2 2-2.4"/><path d="M8 15h8"/></symbol><symbol id="i-chamber" viewBox="0 0 24 24"><path d="M3.5 18.5a8.5 8.5 0 0 1 17 0"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 7v13"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.5H8"/><path d="M12 8v4.3l2.8 1.8"/></symbol><symbol id="i-promise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M7 5H5v15.5h14V5h-2"/><path d="M8.5 13.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l1.9 1.9 3.3-3.7"/></symbol><symbol id="i-cand" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol><symbol id="i-claim" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.3l6.6 2.6 2.6 6.6z"/><path d="M10.1 12.9l10.4-9.4"/></symbol><symbol id="i-prebunk" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.6"/></symbol><symbol id="plusmark" viewBox="0 0 100 100"><g fill="currentColor"><rect x="29" y="5" width="19" height="24"/><rect x="52" y="5" width="20" height="43"/><rect x="52" y="31" width="42" height="17"/><rect x="6" y="31" width="42" height="17"/><rect x="6" y="52" width="42" height="17"/><rect x="29" y="52" width="19" height="43"/><rect x="52" y="52" width="42" height="17"/></g><rect x="52" y="72" width="20" height="23" fill="var(--signal)"/></symbol></svg>
@@ -1393,7 +1338,7 @@ function renderChambers(){
     <div class="fig" id="hemi" role="img" aria-label="${esc(ch.name)}: ${ch.parties.map(p => party(p[0]).name + ' ' + p[1]).join(', ')}"><svg></svg></div>
     <div class="legend">${ch.parties.map(p => `<div><i style="background:${party(p[0]).color}"></i>${esc(party(p[0]).short || party(p[0]).name)}<span class="num">${p[1]}</span></div>`).join('')}</div>
     ${srcLine(ch.source, 'Seats')}
-    ${w ? `<div class="meter"><div class="lab"><b>${esc(w.label || 'Women')}</b><span class="num">${w.pct}%${w.n ? ' · ' + w.n + ' of ' + (w.of || ch.total) : ''}</span></div><div class="track"><i style="width:${w.pct}%;background:var(--cobalt)"></i></div>
+    ${w ? `<div class="meter"><div class="lab"><b>${esc(w.label || 'Women')}</b><span class="num">${w.pct}%${w.n ? ' · ' + w.n + ' of ' + (w.of || ch.total) : ''}</span></div><div class="track"><i style="width:${w.pct}%;background:var(--accent)"></i></div>
       <p class="small" style="margin:5px 0 0">${esc(w.note || '')}${badge(w)}</p>${srcLine(w.source)}</div>` : `<div class="empty" style="margin-top:12px">Gender split not yet sourced for this chamber. It fills in from the candidate database once councillors are published to Wikidata.</div>`}
     ${ag ? `<div class="meter"><div class="lab"><b>${esc(ag.label)}</b><span class="num">${esc(ag.value)}</span></div>${ag.pct != null ? `<div class="track"><i style="width:${ag.pct}%;background:var(--warn)"></i></div>` : ''}
       <p class="small" style="margin:5px 0 0">${esc(ag.note || '')}${badge(ag)}</p>${srcLine(ag.source)}</div>` : `<div class="empty" style="margin-top:12px">Age data not yet sourced for this chamber. Dates of birth come from the candidate database (Wikidata property P569).</div>`}
@@ -1432,8 +1377,8 @@ function donut(pct, what){
   const lab = `Turnout ${pct}%, ${what}`;
   return `<div class="donut" title="${esc(lab)}"><svg viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>
     <g transform="rotate(-90 ${S0 / 2} ${S0 / 2})" fill="none" stroke-width="${sw}">
-      <circle cx="${S0 / 2}" cy="${S0 / 2}" r="${r}" stroke="var(--cobalt-soft)" stroke-dasharray="${off.toFixed(2)} ${(L - off).toFixed(2)}" stroke-dashoffset="${(-(on + gap)).toFixed(2)}"/>
-      <circle cx="${S0 / 2}" cy="${S0 / 2}" r="${r}" stroke="var(--cobalt)" stroke-dasharray="${on.toFixed(2)} ${(L - on).toFixed(2)}"/></g>
+      <circle cx="${S0 / 2}" cy="${S0 / 2}" r="${r}" stroke="var(--accent-soft)" stroke-dasharray="${off.toFixed(2)} ${(L - off).toFixed(2)}" stroke-dashoffset="${(-(on + gap)).toFixed(2)}"/>
+      <circle cx="${S0 / 2}" cy="${S0 / 2}" r="${r}" stroke="var(--accent)" stroke-dasharray="${on.toFixed(2)} ${(L - on).toFixed(2)}"/></g>
     <text x="50%" y="50%" dy=".35em" text-anchor="middle">${pct}%</text></svg><span>turnout</span></div>`;
 }
 function renderHistory(){
@@ -1665,7 +1610,7 @@ const SPRING = 'cubic-bezier(.3,1.45,.5,1)';
 function heroMount(build){const box = $('#fan'); fanRO && fanRO.disconnect(); fanRO = new ResizeObserver(() => build()); fanRO.observe(box); build()}
 function drawHero(ballots, key){const play = heroPlay && !still(); heroPlay = false; drawDisc(ballots, key, play)}
 
-/* The cover picture: the ballot box on a white disc (chosen 7 Dec 2026: "not blue on blue", a white circle behind, just an animated ballot box that
+/* The cover picture: the ballot box on a disc, white until the Notice palette made it yellow on 8 Dec 2026 (chosen 7 Dec 2026: "not blue on blue", a white circle behind, just an animated ballot box that
    moves when you hover it). Hand-drawn lines kept from the tally sketch. The chosen ballot sticks out of the slot with its X.
    Hover tilts the box towards the pointer and makes it hop; a tap or click posts the ballot and brings up the next one
    (the ballot buttons under it went on 8 Dec 2026; How to vote lists the ballots). */
@@ -1841,17 +1786,6 @@ readRoute();
 renderAll();
 matchMedia('(max-width: 520px)').addEventListener('change', renderBar);
 [['#clothTop', 7, 'ngnpnrgnpgnr'], ['#clothFoot', 19, 'cgcpcrgcpcgr']].forEach(([q, seed, order]) => {const el = $(q); if (el) el.innerHTML = cloth(seed, order)});
-/* palette switcher (prototype, until one palette is picked): Now, A, B or C, kept on this device. The palettes are CSS only
-   (style.css, data-palette on <html>), so switching repaints the page, the weave and the ballot box without redrawing */
-{
-  const PAL = [['', 'Now'], ['a', 'A', 'Cobalt'], ['b', 'B', 'Indelible'], ['c', 'C', 'Notice']], root = document.documentElement;
-  const box = document.createElement('div'); box.className = 'pal'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Colour palette (prototype)');
-  const draw = () => {const cur = root.dataset.palette || '';
-    box.innerHTML = '<span>Colours</span>' + PAL.map(([k, l, n]) => `<button type="button" data-pal="${k}" aria-pressed="${cur === k}"${n ? ` title="${l}: ${n}"` : ''}>${l}${n && cur === k ? ' ' + n : ''}</button>`).join('')};
-  box.addEventListener('click', e => {const b = e.target.closest('[data-pal]'); if (!b) return; e.stopPropagation(); const k = b.dataset.pal;
-    if (k) root.dataset.palette = k; else delete root.dataset.palette; store.set('palette', k || null); draw()});
-  draw(); document.body.append(box); document.body.classList.add('has-pal');
-}
 }
 
 </script>
