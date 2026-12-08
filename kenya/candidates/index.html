@@ -28,11 +28,73 @@ TYPE    Archivo (semi-expanded) for titles and figures, Atkinson Hyperlegible fo
   --paper:light-dark(#F4F5F1,#0B1220);--card:light-dark(#FFFFFF,#131C2E);--ink:light-dark(#0F141C,#E9EDF3);
   --muted:light-dark(#4B5462,#A3AEC0);--line:light-dark(rgba(15,20,28,.14),rgba(233,237,243,.15));
   --cobalt:light-dark(#221FC4,#8C94FF);--cobalt-deep:light-dark(#18169A,#1B2160);--cobalt-soft:light-dark(#E6E6FB,#1A2150);
-  --on-cobalt:#FFFFFF;--cover:light-dark(#221FC4,#1C1A9E);--signal:light-dark(#D81F27,#FF6B70);--signal-soft:light-dark(#FBE3E4,#3A1A1F);
+  --on-cobalt:light-dark(#FFFFFF,#0B1220);--cover:light-dark(#221FC4,#1C1A9E);--signal:light-dark(#D81F27,#FF6B70);--signal-soft:light-dark(#FBE3E4,#3A1A1F);
   --ok:light-dark(#1E7A4A,#6FCF97);--ok-soft:light-dark(#DCEFE3,#15311F);--warn:light-dark(#8A5A00,#E8B55A);--warn-soft:light-dark(#F6EACF,#3A2E14);
   --wa:#25D366;--wa-ink:#06301B;--sample:light-dark(#8A5A00,#E8B55A);
+  /* palette tokens: everything a palette may change. --signal, --ok, --warn, their soft pairs and WhatsApp green are
+     reserved and never change with the palette; neither does --plus, the Plus mark's cobalt */
+  --plus:light-dark(#221FC4,#8C94FF);--cover-ink:#FFFFFF;--cover-hi:#FFC53D;--cover-hi-ink:var(--cover);
+  --foot:#0D0B52;--foot-ink:#F4F5F1;--foot-line:rgba(255,255,255,.2);--claim-ink:#FFFFFF;
+  --g-vote:light-dark(#FFF0C4,#231C0A);--g-cand:light-dark(#E5F1EA,#0E2118);--g-prom:light-dark(#F4F5F1,#0B1220);--g-cham:light-dark(#FFFFFF,#101A2C);
+  --g-hist:light-dark(#E7E7FB,#15193F);--g-checks:light-dark(#FCE9E2,#28160F);--g-pre:light-dark(#F1EAFA,#1C1531);--g-claim:light-dark(#0D0B52,#1A1763);
+  --w-c:#221FC4;--w-n:#0D0B52;--w-g:#FFC53D;--w-r:#D81F27;--w-p:#F4F5F1;
+  --bb-disc:#FFFFFF;--bb-front:#221FC4;--bb-side:#0D0B52;--bb-lid:#F4F5F1;--bb-ln:#0D0B52;--bb-em:#FFC53D;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF;
+  --cover-mark:var(--cover-hi);--cover-hi-text:var(--cover-hi);--tile-edge:transparent;--claim-scheme:dark;
   --display:"Archivo",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ---------- three palettes to choose from (8 Dec 2026, prototype) ----------
+   "Now" is the palette above, with no data-palette attribute. A, B and C replace it whole: inks, accent, cover, the four
+   page grounds, the weave, the ballot box and the footer. In A, B and C a page keeps one ground across its tabs, and the
+   tiles and menu chips carry a thin edge so a tile never melts into the cover. The reserved colours (signal, ok, warn,
+   WhatsApp green) and the Plus mark never change. A switcher at the bottom of the page sets the attribute. */
+@property --claim-band{syntax:'<color>';inherits:true;initial-value:transparent}
+:root[data-palette]{--claim-band:var(--g-claim);--g-prom:var(--g-cand);--g-cham:var(--g-cand);--g-hist:var(--g-cand);--g-pre:var(--g-checks)}
+:root[data-palette] #newsroom{--ground:var(--claim-band)}
+:root[data-palette] .nav a:not(.on){box-shadow:inset 0 0 0 1px var(--line)}
+/* A, Cobalt: Plus cobalt as the only colour, in four steps from white to night */
+:root[data-palette=a]{
+  --paper:light-dark(#F6F7FF,#0B1022);--card:light-dark(#FFFFFF,#141B36);--ink:light-dark(#0E1230,#E9EBFB);--muted:light-dark(#4A4F72,#A8AED0);
+  --line:light-dark(rgba(14,18,48,.14),rgba(233,235,251,.16));
+  --cobalt:light-dark(#221FC4,#A9AEFF);--cobalt-soft:light-dark(#E4E6FF,#1D2453);--on-cobalt:light-dark(#FFFFFF,#0B1022);
+  --cover:light-dark(#221FC4,#1C1A9E);--cover-ink:#FFFFFF;--cover-hi:#B4B8FF;--cover-hi-ink:#14127A;--tile-edge:rgba(255,255,255,.5);
+  --foot:#0D0B52;--foot-ink:#EEF0FF;--claim-ink:#FFFFFF;
+  --g-vote:light-dark(#FFFFFF,#121A3A);--g-cand:light-dark(#E4E6FF,#1A2150);--g-checks:light-dark(#C9CDFF,#252D70);--g-claim:light-dark(#0D0B52,#221FC4);
+  --w-c:#221FC4;--w-n:#0D0B52;--w-g:#B4B8FF;--w-r:#D81F27;--w-p:#FFFFFF;
+  --bb-disc:#FFFFFF;--bb-front:#221FC4;--bb-side:#0D0B52;--bb-lid:#E4E6FF;--bb-ln:#0D0B52;--bb-em:#B4B8FF;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF}
+/* B, Indelible: the violet of the ink that marks a voter's finger, with a rose highlight */
+:root[data-palette=b]{
+  --paper:light-dark(#FAF7FD,#120B1F);--card:light-dark(#FFFFFF,#1D1430);--ink:light-dark(#1A1023,#EEE8F7);--muted:light-dark(#584B68,#B4A8C9);
+  --line:light-dark(rgba(26,16,35,.14),rgba(238,232,247,.16));
+  --cobalt:light-dark(#5B21B6,#C9B0FF);--cobalt-soft:light-dark(#EEE6FF,#2A1B47);--on-cobalt:light-dark(#FFFFFF,#120B1F);
+  --cover:light-dark(#3A1478,#2A0E5C);--cover-ink:#FFFFFF;--cover-hi:#FF9ACB;--cover-hi-ink:#3A1478;--tile-edge:rgba(255,255,255,.45);
+  --foot:#2A0E5C;--foot-ink:#F5EFFF;--claim-ink:#FFFFFF;
+  --g-vote:light-dark(#EEE6FF,#1F1638);--g-cand:light-dark(#FFFFFF,#17102A);--g-checks:light-dark(#FFE4F1,#2E1527);--g-claim:light-dark(#2A0E5C,#4B1D8F);
+  --w-c:#4B1D8F;--w-n:#2A0E5C;--w-g:#FF9ACB;--w-r:#D81F27;--w-p:#FAF7FD;
+  --bb-disc:#FFFFFF;--bb-front:#4B1D8F;--bb-side:#2A0E5C;--bb-lid:#EEE6FF;--bb-ln:#2A0E5C;--bb-em:#FF9ACB;--bb-x:#D81F27;--bb-mk:#FFFFFF;--bb-paper:#FFFFFF}
+/* C, Notice: black on newsprint, like a printed public notice, with highlighter yellow for the next date and for
+   "Send a claim"; it reads in full sun */
+:root[data-palette=c]{
+  --paper:light-dark(#F2EEE3,#121212);--card:light-dark(#FFFFFF,#1D1D1B);--ink:light-dark(#111111,#F2EEE3);--muted:light-dark(#4F4A40,#B8B1A2);
+  --line:light-dark(rgba(17,17,17,.2),rgba(242,238,227,.18));
+  --cobalt:light-dark(#111111,#FFD43B);--cobalt-soft:light-dark(#E8E2D2,#2A2617);--on-cobalt:light-dark(#FFD43B,#111111);
+  --cover:light-dark(#F2EEE3,#161616);--cover-ink:light-dark(#111111,#F2EEE3);--cover-hi:#FFD43B;--cover-hi-ink:#111111;
+  --cover-mark:light-dark(#111111,#FFD43B);--cover-hi-text:light-dark(#111111,#FFD43B);--tile-edge:light-dark(#111111,rgba(242,238,227,.45));
+  --foot:#141414;--foot-ink:#F2EEE3;
+  --g-vote:light-dark(#FFFFFF,#1E1E1C);--g-cand:light-dark(#E3DDCD,#282620);--g-checks:light-dark(#FFF1B3,#2E2914);
+  --g-claim:#FFD43B;--claim-ink:#111111;--claim-scheme:light;
+  --w-c:#141414;--w-n:#3B3832;--w-g:#FFD43B;--w-r:#D81F27;--w-p:#F2EEE3;
+  --bb-disc:#FFD43B;--bb-front:#141414;--bb-side:#3B3832;--bb-lid:#F2EEE3;--bb-ln:#141414;--bb-em:#FFD43B;--bb-x:#D81F27;--bb-mk:#F2EEE3;--bb-paper:#FFFFFF}
+/* C in dark mode: "Send a claim" turns black with yellow type rather than a yellow page in the dark */
+:root[data-palette=c][data-theme=dark]{--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}
+@media(prefers-color-scheme:dark){:root[data-palette=c]:not([data-theme=light]){--g-claim:#000000;--claim-ink:#FFD43B;--claim-scheme:dark}}
+/* the switcher: fixed colours of its own, so it reads the same over every palette */
+.pal{position:fixed;left:8px;bottom:8px;z-index:40;display:flex;align-items:center;gap:2px;background:#111;color:#fff;padding:3px;font:700 13px/1 var(--body);
+  box-shadow:0 2px 10px rgba(0,0,0,.25);color-scheme:light}
+.pal span{padding:0 7px 0 6px;font-weight:400;opacity:.8}
+.pal button{border:0;background:transparent;color:#fff;min-width:38px;min-height:36px;padding:0 8px;cursor:pointer;font:inherit}
+.pal button[aria-pressed=true]{background:#fff;color:#111}
+.pal button:focus-visible{outline:2px solid #FFD43B;outline-offset:-2px}
+body.has-pal{padding-bottom:56px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--body);overflow-x:clip}
@@ -44,19 +106,10 @@ button,select,input,textarea{font:inherit;color:inherit}
 /* section grounds (8 Dec 2026): every section has its own ground, so a reader on a phone can tell where one ends and
    the next begins. "Send a claim", the one place that asks the reader to act, is the dark band (its inks flip with
    color-scheme). The four pages carry the ground of their first section on their menu chip and home tile. */
-#vote{--ground:light-dark(#FFF0C4,#231C0A)}
-#chambers{--ground:light-dark(#FFFFFF,#101A2C)}
-#history{--ground:light-dark(#E7E7FB,#15193F)}
-#promises{--ground:light-dark(#F4F5F1,#0B1220)}
-#checks{--ground:light-dark(#FCE9E2,#28160F)}
-#candidates{--ground:light-dark(#E5F1EA,#0E2118)}
-#newsroom{--ground:light-dark(#0D0B52,#1A1763);color-scheme:dark}
-[data-page=vote]{--ground:light-dark(#FFF0C4,#231C0A)}
-[data-page=who]{--ground:light-dark(#E5F1EA,#0E2118)}
-[data-page=true]{--ground:light-dark(#FCE9E2,#28160F)}
-[data-page=claim]{--ground:light-dark(#0D0B52,#1A1763)}
-.nav a[data-page=claim]:not(.on){color:#fff;border-color:transparent}
-#prebunk{--ground:light-dark(#F1EAFA,#1C1531)}
+#vote{--ground:var(--g-vote)}#candidates{--ground:var(--g-cand)}#promises{--ground:var(--g-prom)}#chambers{--ground:var(--g-cham)}
+#history{--ground:var(--g-hist)}#checks{--ground:var(--g-checks)}#prebunk{--ground:var(--g-pre)}#newsroom{--ground:var(--g-claim);color-scheme:var(--claim-scheme)}
+[data-page=vote]{--ground:var(--g-vote)}[data-page=who]{--ground:var(--g-cand)}[data-page=true]{--ground:var(--g-checks)}[data-page=claim]{--ground:var(--g-claim)}
+.nav a[data-page=claim]:not(.on){color:var(--claim-ink);border-color:transparent}
 .band{background:var(--ground,var(--paper));color:var(--ink)}
 h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,6.2vw,34px);font-weight:800;letter-spacing:-.01em}
@@ -76,7 +129,7 @@ h3{font-size:19px;font-weight:700}
 .ew b{font-family:var(--display);font-stretch:108%;font-weight:900;font-size:22px;line-height:1;letter-spacing:-.015em;white-space:nowrap}
 .ew b i{font-style:normal;color:var(--signal)}
 .ew .by{display:flex;align-items:center;gap:4px;font-size:12.5px;line-height:1;color:var(--muted);font-weight:700}
-.ew .by svg{width:12px;height:12px;color:var(--cobalt);flex:none}
+.ew .by svg{width:12px;height:12px;color:var(--plus);flex:none}
 footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:inherit;opacity:.8;font-size:14px}footer .ew .by svg{color:currentColor;width:14px;height:14px}
 .ic{display:block;width:30px;height:30px;margin:0 0 8px;fill:none;stroke:var(--cobalt);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .morebtn{margin:12px 0 4px}
@@ -96,16 +149,16 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .proto b{color:var(--warn)}
 
 /* cover: ballot fan, giant countdown, key dates */
-.cover{background:var(--cover);color:var(--on-cobalt);padding:24px 0 30px;--hi:#FFC53D}
+.cover{background:var(--cover);color:var(--cover-ink);padding:24px 0 30px;--hi:var(--cover-hi)}
 .cover .hero{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
 .h-text{display:contents}
 .cover .k{order:1;font-size:15px;opacity:.88}
 .cover h1{order:2}.cover .big{order:3}.cover .when{order:4}.h-pic{order:5}.cover .tiles{order:6}.cover .els{order:7}.cover .sub{order:8}.h-road{order:9}
-.cover .badge,.cover .badge.tbc,.cover .badge.sample{color:var(--hi)}
+.cover .badge,.cover .badge.tbc,.cover .badge.sample{color:var(--cover-mark);background:transparent}
 .els{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 2px}
-.els button{background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;text-align:left;padding:6px 10px;cursor:pointer;min-height:44px}
-.els button[aria-pressed=true]{background:#fff;color:var(--cover)}
-.els button.past{border-style:dashed;border-color:rgba(255,255,255,.3);opacity:.78}.els button.past[aria-pressed=true]{opacity:1;border-style:solid}
+.els button{background:transparent;border:1px solid color-mix(in srgb,var(--cover-ink) 45%,transparent);color:var(--cover-ink);text-align:left;padding:6px 10px;cursor:pointer;min-height:44px}
+.els button[aria-pressed=true]{background:var(--cover-ink);color:var(--cover)}
+.els button.past{border-style:dashed;border-color:color-mix(in srgb,var(--cover-ink) 30%,transparent);opacity:.78}.els button.past[aria-pressed=true]{opacity:1;border-style:solid}
 .els b{display:block;font-size:14px}.els span{display:block;font-size:12.5px;opacity:.88}
 .cover h1{font-size:clamp(36px,10vw,64px);font-weight:900;font-stretch:125%;margin:8px 0 0;letter-spacing:-.015em}
 .big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 14px;margin:10px 0 0}
@@ -117,26 +170,26 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .h-tbc{margin:4px 0 0;font-size:14px;text-align:center;opacity:.92}
 /* home tiles: the four pages, each in its own ground */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 4px}
-.tile{display:flex;flex-direction:column;gap:5px;background:var(--ground);color:var(--ink);text-decoration:none;padding:13px 13px 15px;min-height:138px}
-.tile[data-page=claim]{color:#fff}
+.tile{display:flex;flex-direction:column;gap:5px;background:var(--ground);color:var(--ink);text-decoration:none;padding:13px 13px 15px;min-height:138px;box-shadow:inset 0 0 0 1.5px var(--tile-edge)}
+.tile[data-page=claim]{color:var(--claim-ink)}
 .tile .ic{stroke:currentColor;width:26px;height:26px;margin:0 0 4px}
 .tile b{font-family:var(--display);font-stretch:112%;font-size:19px;font-weight:800;line-height:1.1}
 .tile span{font-size:14px;line-height:1.35;opacity:.86}
-.tile:hover{filter:brightness(.97)}.tile:focus-visible{outline-color:#fff}
+.tile:hover{filter:brightness(.97)}.tile:focus-visible{outline-color:var(--cover-ink)}
 .cover .fan{height:240px;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .cover .fan svg{position:absolute;inset:0;width:100%;height:100%}
 .elnote{font-size:14px;background:var(--warn-soft);border-left:3px solid var(--warn);padding:6px 10px;margin:-6px 0 14px}
 .cover .sub{font-size:17px;opacity:.94;max-width:50ch;margin:14px 0 0}
-.h-road{margin-top:22px;border-top:1px solid rgba(255,255,255,.3);padding-top:16px}
+.h-road{margin-top:22px;border-top:1px solid color-mix(in srgb,var(--cover-ink) 30%,transparent);padding-top:16px}
 .h-road h2{font-size:17px;font-weight:800;letter-spacing:0}
-.road{position:relative;height:4px;background:rgba(255,255,255,.28);margin:52px 12px 40px}
-.road .done{position:absolute;left:0;top:0;bottom:0;background:#fff}
-.road b{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--cover);border:2px solid #fff;transform:translate(-50%,-50%)}
-.road b.p{background:#fff}
+.road{position:relative;height:4px;background:color-mix(in srgb,var(--cover-ink) 28%,transparent);margin:52px 12px 40px}
+.road .done{position:absolute;left:0;top:0;bottom:0;background:var(--cover-ink)}
+.road b{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--cover);border:2px solid var(--cover-ink);transform:translate(-50%,-50%)}
+.road b.p{background:var(--cover-ink)}
 .road b.nx{background:var(--hi);border-color:var(--hi);width:16px;height:16px}
-.road .today{position:absolute;top:-26px;height:30px;width:2px;background:#fff;transform:translateX(-1px)}
+.road .today{position:absolute;top:-26px;height:30px;width:2px;background:var(--cover-ink);transform:translateX(-1px)}
 .road .vote{position:absolute;top:50%;width:0;height:0}
-.road .vote::before{content:'';position:absolute;left:-10px;top:-10px;width:20px;height:20px;box-sizing:border-box;background:#fff;border:3px solid var(--cover);outline:2px solid #fff;transform:rotate(45deg)}
+.road .vote::before{content:'';position:absolute;left:-10px;top:-10px;width:20px;height:20px;box-sizing:border-box;background:var(--cover-ink);border:3px solid var(--cover);outline:2px solid var(--cover-ink);transform:rotate(45deg)}
 .road .vote.p::before{background:var(--hi)}
 .road em{position:absolute;font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;left:50%;transform:translateX(-50%)}
 .road .today em{bottom:100%;margin-bottom:2px}
@@ -146,17 +199,17 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 .ms li{display:grid;grid-template-columns:minmax(62px,max-content) minmax(0,1fr);gap:10px;font-size:15px;align-items:baseline}
 .ms li b{font-family:var(--display);font-weight:800;font-size:14px;white-space:nowrap}
 .ms li.p{opacity:.66}
-.ms li.nx b{color:var(--cover);background:var(--hi);padding:1px 5px;margin-left:-5px;justify-self:start}
-.ms .nsrc{color:#fff;opacity:.75;font-size:13px}
+.ms li.nx b{color:var(--cover-hi-ink);background:var(--hi);padding:1px 5px;margin-left:-5px;justify-self:start}
+.ms .nsrc{color:var(--cover-ink);opacity:.75;font-size:13px}.ms li.p .nsrc{opacity:1}
 .ms.one{grid-template-columns:minmax(0,1fr)}
 .alld summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;margin-top:6px}
 .alld[open] summary{margin-bottom:8px}
-.cover .src,.cover .src a{color:rgba(255,255,255,.82)}
-.road .lb{transform:none;position:absolute;top:calc(16px + var(--lane,0) * 19px);font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.2;padding-left:6px;border-left:1px solid rgba(255,255,255,.55)}
-.road .lb.r{transform:translateX(-100%);padding:0 6px 0 0;border-left:0;border-right:1px solid rgba(255,255,255,.55)}
-.road .lb::before{content:'';position:absolute;left:-1px;bottom:100%;height:calc(8px + var(--lane,0) * 19px);border-left:1px solid rgba(255,255,255,.55)}
-.road .lb.r::before{left:auto;right:-1px;border-left:0;border-right:1px solid rgba(255,255,255,.55)}
-.road .lb.p{opacity:.66}.road .lb.nx{color:var(--hi)}.road .lb.v{font-weight:800}
+.cover .src,.cover .src a{color:color-mix(in srgb,var(--cover-ink) 82%,transparent)}
+.road .lb{transform:none;position:absolute;top:calc(16px + var(--lane,0) * 19px);font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.2;padding-left:6px;border-left:1px solid color-mix(in srgb,var(--cover-ink) 55%,transparent)}
+.road .lb.r{transform:translateX(-100%);padding:0 6px 0 0;border-left:0;border-right:1px solid color-mix(in srgb,var(--cover-ink) 55%,transparent)}
+.road .lb::before{content:'';position:absolute;left:-1px;bottom:100%;height:calc(8px + var(--lane,0) * 19px);border-left:1px solid color-mix(in srgb,var(--cover-ink) 55%,transparent)}
+.road .lb.r::before{left:auto;right:-1px;border-left:0;border-right:1px solid color-mix(in srgb,var(--cover-ink) 55%,transparent)}
+.road .lb.p{opacity:.66}.road .lb.nx{color:var(--cover-hi-text)}.road .lb.v{font-weight:800}
 @media(min-width:760px){
   .cover{padding:34px 0 38px}
   .cover .hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:36px}
@@ -173,14 +226,15 @@ footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:i
 /* generic */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .chip{border:1px solid var(--line);background:var(--card);padding:0 13px;min-height:40px;cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.chip[aria-pressed=true]{background:var(--cobalt);color:var(--on-cobalt);border-color:var(--cobalt)}
 .field{display:grid;gap:5px;margin:12px 0}
 .field label{font-weight:700;font-size:15px}
 .field select,.field input,.field textarea{border:1px solid var(--line);background:var(--card);min-height:46px;padding:9px 11px;font-size:16px;border-radius:0;width:100%}
 .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);background:transparent;min-height:44px;padding:0 14px;cursor:pointer;font-weight:700;text-decoration:none;color:var(--ink)}
 .btn.solid{background:var(--ink);color:var(--paper)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+/* badges sit on a card of their own, so "To confirm" and "Sample" read on every ground */
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px;background:var(--card)}
 .badge.sample{color:var(--sample)}.badge.ver{color:var(--ok)}.badge.tbc{color:var(--signal)}
 .src{font-size:13px;color:var(--muted);margin-top:8px}
 .src a{color:var(--muted)}
@@ -255,8 +309,8 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .st.bad{background:var(--signal-soft);color:var(--signal)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .fc{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:14px}
-.fc .v{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:14px;padding:3px 8px;color:#fff;background:var(--signal)}
-.fc .v.t{background:var(--ok)}.fc .v.m{background:var(--warn)}.fc .v.n{background:var(--cobalt)}
+.fc .v{align-self:flex-start;font-family:var(--display);font-weight:800;font-size:14px;padding:3px 8px;color:light-dark(#FFFFFF,#0B1220);background:var(--signal)}
+.fc .v.t{background:var(--ok)}.fc .v.m{background:var(--warn)}.fc .v.n{background:var(--cobalt);color:var(--on-cobalt)}
 .fc h3{font-size:17px;line-height:1.25;font-stretch:100%}
 .fc .meta{margin-top:auto;font-size:13px;color:var(--muted)}
 .fc:hover h3{text-decoration:underline}
@@ -305,10 +359,10 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .tabs.sub a[aria-current=page]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* footer */
-footer{background:#0D0B52;color:#F4F5F1;padding:34px 0 40px;margin-top:0;--paper:#F4F5F1}
+footer{background:var(--foot);color:var(--foot-ink);padding:34px 0 40px;margin-top:0;--paper:var(--foot-ink)}
 footer a{color:inherit}
 footer h2{color:var(--paper)}
-.logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px;margin:22px 0 24px;padding:20px 0;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 30px;margin:22px 0 24px;padding:20px 0;border-top:1px solid var(--foot-line);border-bottom:1px solid var(--foot-line)}
 .logos a{display:flex;align-items:center;color:var(--paper);text-decoration:none}
 .logos svg,.logos img{height:32px;width:auto;display:block;max-width:100%}
 .logos a.tall svg,.logos a.tall img{height:46px}
@@ -351,25 +405,36 @@ footer .wa{margin-top:16px}
 /* the ballot weave */
 :root{--seam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='6' r='1.7'/%3E%3C/svg%3E")}
 .cloth{height:48px;overflow:hidden;background:var(--cover)}
-.cloth.foot{background:#0D0B52}
+.cloth.foot{background:var(--foot)}
+/* weave strips are coloured by class, so a palette recolours them without redrawing */
+.wf-c{fill:var(--w-c)}.wf-n{fill:var(--w-n)}.wf-g{fill:var(--w-g)}.wf-r{fill:var(--w-r)}.wf-p{fill:var(--w-p)}
+.ws-c{stroke:var(--w-c)}.ws-n{stroke:var(--w-n)}.ws-g{stroke:var(--w-g)}.ws-r{stroke:var(--w-r)}.ws-p{stroke:var(--w-p)}
 .cloth svg{display:block;height:100%;width:auto;max-width:none}
 @media(min-width:760px){.cloth{height:64px}}
 .band::before{content:'';position:absolute;left:0;right:0;top:12px;height:12px;background:color-mix(in srgb,var(--cobalt) 40%,transparent);-webkit-mask:var(--seam) left center/24px 12px repeat-x;mask:var(--seam) left center/24px 12px repeat-x}
 .cloth+.band::before{display:none}
-.bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:4px;background:repeating-linear-gradient(90deg,#221FC4 0 44px,#FFC53D 44px 50px,#221FC4 50px 80px,#0D0B52 80px 112px,#D81F27 112px 116px,#0D0B52 116px 144px,#FFC53D 144px 150px)}
+.bar::after{content:'';position:absolute;left:0;right:0;top:100%;height:4px;background:repeating-linear-gradient(90deg,var(--w-c) 0 44px,var(--w-g) 44px 50px,var(--w-c) 50px 80px,var(--w-n) 80px 112px,var(--w-r) 112px 116px,var(--w-n) 116px 144px,var(--w-g) 144px 150px)}
 
 /* the cover picture: the ballot box on a white disc */
-.fan .bb-ln{fill:none;stroke:#0D0B52;stroke-width:var(--sw,2.4px);stroke-linecap:round;stroke-linejoin:round}
+.fan .bb-disc{fill:var(--bb-disc)}.fan .bb-sh,.fan .bb-side,.fan .bb-slot{fill:var(--bb-side)}.fan .bb-front{fill:var(--bb-front)}.fan .bb-lid{fill:var(--bb-lid)}.fan .bb-paper{fill:var(--bb-paper)}
+.fan .bb-ln{fill:none;stroke:var(--bb-ln);stroke-width:var(--sw,2.4px);stroke-linecap:round;stroke-linejoin:round}
 .fan .bb-ln.thin{stroke-width:calc(var(--sw,2.4px) * .62)}
-.fan .bb-x{fill:none;stroke:#D81F27;stroke-width:calc(var(--sw,2.4px) * 1.25);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.fan .bb-em{fill:none;stroke:#FFC53D;stroke-linecap:round}
-.fan .bb-mk{fill:none;stroke:#fff;stroke-linecap:round;opacity:.8}
-.fan .bb-slip text{font-family:var(--display);font-weight:800;fill:#0D0B52}
+.fan .bb-x{fill:none;stroke:var(--bb-x);stroke-width:calc(var(--sw,2.4px) * 1.25);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.fan .bb-em{fill:none;stroke:var(--bb-em);stroke-linecap:round}
+.fan .bb-mk{fill:none;stroke:var(--bb-mk);stroke-linecap:round;opacity:.8}
+.fan :is(.bb-slip,.bb-ghost) text{font-family:var(--display);font-weight:800;fill:var(--bb-ln)}
 .fan .bb-disc,.fan .bb-sh{transform-box:fill-box;transform-origin:center}
 .fan .bb-tilt,.fan .bb-sh{transition:transform .55s cubic-bezier(.3,1.45,.5,1)}
 @media(prefers-reduced-motion:reduce){.fan .bb-tilt,.fan .bb-sh{transition:none}}
 
 </style>
+<script>
+/* colour palette, a prototype choice until one is picked: ?palette=a, b or c in the address, else the last one chosen on
+   this device; none means "Now". Set before the page paints, so it never flashes */
+(function(){var p=null;try{p=new URLSearchParams(location.search).get('palette')}catch(e){}
+if(p==null){try{p=JSON.parse(localStorage.getItem('qfyc.palette'))}catch(e){}}
+if(/^[abc]$/.test(p||''))document.documentElement.setAttribute('data-palette',p)})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M10 9.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.3"/><path d="M12 14.6v.1"/></symbol><symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M8.5 11V4h7v7"/><path d="M10.5 7.4l1.2 1.2 2-2.4"/><path d="M8 15h8"/></symbol><symbol id="i-chamber" viewBox="0 0 24 24"><path d="M3.5 18.5a8.5 8.5 0 0 1 17 0"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 7v13"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.5H8"/><path d="M12 8v4.3l2.8 1.8"/></symbol><symbol id="i-promise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M7 5H5v15.5h14V5h-2"/><path d="M8.5 13.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l1.9 1.9 3.3-3.7"/></symbol><symbol id="i-cand" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol><symbol id="i-claim" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.3l6.6 2.6 2.6 6.6z"/><path d="M10.1 12.9l10.4-9.4"/></symbol><symbol id="i-prebunk" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.6"/></symbol><symbol id="plusmark" viewBox="0 0 100 100"><g fill="currentColor"><rect x="29" y="5" width="19" height="24"/><rect x="52" y="5" width="20" height="43"/><rect x="52" y="31" width="42" height="17"/><rect x="6" y="31" width="42" height="17"/><rect x="6" y="52" width="42" height="17"/><rect x="29" y="52" width="19" height="43"/><rect x="52" y="52" width="42" height="17"/></g><rect x="52" y="72" width="20" height="23" fill="var(--signal)"/></symbol></svg>
@@ -1561,13 +1626,12 @@ function elNotes(){
 /* ---------- the ballot weave: election.watch's own pattern ----------
    Strip-woven cloth (kente, aso-oke) is narrow strips sewn edge to edge. Ours carries mudcloth-style marks taken from
    what a voter does: the X, the tick, the inked dot, the tally, the polling-day diamond. No community's symbols are borrowed. */
-const WV = {c: '#221FC4', n: '#0D0B52', g: '#FFC53D', r: '#D81F27', p: '#F4F5F1'};
 const rng = s => () => {s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296};
 const MOTIFS = ['x', 'tick', 'dots', 'tally', 'zig', 'dia'];
 function mark(k, x, y, s, col, r){
   const j = (v, w) => (v + w * s + (r() - .5) * s * .06).toFixed(1), P = (a, b) => j(x, a) + ' ' + j(y, b);
-  const st = `fill="none" stroke="${col}" stroke-width="${(s * .1).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"`;
-  const dot = (a, b) => `<circle cx="${j(x, a)}" cy="${j(y, b)}" r="${(s * .08).toFixed(1)}" fill="${col}"/>`;
+  const st = `fill="none" class="ws-${col}" stroke-width="${(s * .1).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"`;
+  const dot = (a, b) => `<circle cx="${j(x, a)}" cy="${j(y, b)}" r="${(s * .08).toFixed(1)}" class="wf-${col}"/>`;
   if (k === 'x') return `<path ${st} d="M${P(.25, .25)}L${P(.75, .75)}M${P(.75, .25)}L${P(.25, .75)}"/>`;
   if (k === 'tick') return `<path ${st} d="M${P(.22, .54)}L${P(.42, .74)}L${P(.78, .28)}"/>`;
   if (k === 'dots') return dot(.32, .32) + dot(.68, .32) + dot(.32, .68) + dot(.68, .68);
@@ -1575,21 +1639,22 @@ function mark(k, x, y, s, col, r){
   if (k === 'zig') return `<path ${st} d="M${P(.12, .62)}L${P(.31, .38)}L${P(.5, .62)}L${P(.69, .38)}L${P(.88, .62)}"/>`;
   return `<path ${st} d="M${P(.5, .18)}L${P(.82, .5)}L${P(.5, .82)}L${P(.18, .5)}Z"/>` + dot(.5, .5);
 }
-const STRIP = {c: {g: WV.c, a: [WV.g, WV.p], m: WV.g}, n: {g: WV.n, a: [WV.r, WV.g], m: WV.p}, g: {g: WV.g, a: [WV.n, WV.r], m: WV.n}, p: {g: WV.p, a: [WV.c, WV.r], m: WV.c}, r: {g: WV.r, a: [WV.g, WV.n], m: WV.g}};
+/* the five strip colours (c, n, g, p, r) are classes, wf- fills and ws- strokes, coloured by the palette in the CSS */
+const STRIP = {c: {g: 'c', a: ['g', 'p'], m: 'g'}, n: {g: 'n', a: ['r', 'g'], m: 'p'}, g: {g: 'g', a: ['n', 'r'], m: 'n'}, p: {g: 'p', a: ['c', 'r'], m: 'c'}, r: {g: 'r', a: ['g', 'n'], m: 'g'}};
 function cloth(seed, order = 'cncgcncpcncr', H = 64, W = 3000, s = 30){
   const r = rng(seed); let out = '';
   for (let i = 0, x = 0; x < W; i++, x += s){
-    const t = STRIP[order[i % order.length]]; let y = -Math.floor(r() * s), b = `<rect x="${x}" y="0" width="${s}" height="${H}" fill="${t.g}"/>`;
+    const t = STRIP[order[i % order.length]]; let y = -Math.floor(r() * s), b = `<rect x="${x}" y="0" width="${s}" height="${H}" class="wf-${t.g}"/>`;
     while (y < H){
       const k = r();
       if (k < .5){b += mark(MOTIFS[Math.floor(r() * MOTIFS.length)], x, y, s, t.m, r); y += s}
-      else if (k < .78){const h = Math.round(s * (.25 + r() * .2)); b += `<rect x="${x}" y="${y}" width="${s}" height="${h}" fill="${t.a[0]}"/>`; y += h + 3}
-      else {[0, 1, 2].forEach(q => b += `<rect x="${x}" y="${y + q * 5}" width="${s}" height="2.5" fill="${t.a[q % 2]}"/>`); y += 16}
+      else if (k < .78){const h = Math.round(s * (.25 + r() * .2)); b += `<rect x="${x}" y="${y}" width="${s}" height="${h}" class="wf-${t.a[0]}"/>`; y += h + 3}
+      else {[0, 1, 2].forEach(q => b += `<rect x="${x}" y="${y + q * 5}" width="${s}" height="2.5" class="wf-${t.a[q % 2]}"/>`); y += 16}
     }
     out += `<g class="st">${b}</g>`;
   }
   const seams = Array.from({length: Math.ceil(W / s)}, (_, i) => `M${i * s} 0V${H}`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="aspect-ratio:${W}/${H}" aria-hidden="true" focusable="false">${out}<path d="${seams}" stroke="${WV.n}" stroke-opacity=".45" stroke-width="1"/></svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="aspect-ratio:${W}/${H}" aria-hidden="true" focusable="false">${out}<path d="${seams}" class="ws-n" stroke-opacity=".45" stroke-width="1"/></svg>`;
 }
 /* ---------- hero picture: three new options to compare with the current stack (prototype only) ----------
    Each entrance is one timeline of WAAPI animations with delays, so it can be scrubbed and survives a hidden tab.
@@ -1609,7 +1674,7 @@ function drawDisc(ballots, key, play){
   const f = v => v.toFixed(1);
   const ln = (x1, y1, x2, y2, b = 1) => `M${f(x1)} ${f(y1)}Q${f((x1 + x2) / 2 + (r() - .5) * 2.4 * b)} ${f((y1 + y2) / 2 + (r() - .5) * 2.4 * b)} ${f(x2)} ${f(y2)}`;
   const poly = pts => pts.map((p, i) => ln(p[0], p[1], pts[(i + 1) % pts.length][0], pts[(i + 1) % pts.length][1])).join('');
-  const face = (pts, fill) => `<path d="M${pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L')}Z" fill="${fill}"/><path class="bb-ln" d="${poly(pts)}"/>`;
+  const face = (pts, cls) => `<path d="M${pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L')}Z" class="${cls}"/><path class="bb-ln" d="${poly(pts)}"/>`;
   const slipSvg = b => {
     const {sx, sy, sw, sh, D} = G, pad = D * .03, fit = ls => Math.min(D * .05, (sw - pad * 2) / (Math.max(...ls.map(l => l.length)) * .6));
     let lines = [b.b];   /* a long name ("House of Representatives") wraps onto two lines rather than shrinking */
@@ -1619,7 +1684,7 @@ function drawDisc(ballots, key, play){
     const rows = [0, 1].map(i => {const m = rule + D * .042 + i * D * .056;
       return `<path class="bb-ln thin" d="${ln(sx + pad, m, sx + sw * (.5 - i * .12), m, .5)}"/><path class="bb-ln thin" d="${poly([[cx, m - cb / 2], [cx + cb, m - cb / 2], [cx + cb, m + cb / 2], [cx, m + cb / 2]])}"/>`}).join('');
     const m0 = rule + D * .042, o = cb * .75;
-    return `<g class="bb-slip"><rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="${f(sh)}" fill="#fff"/><path class="bb-ln" d="${poly([[sx, sy], [sx + sw, sy], [sx + sw, sy + sh], [sx, sy + sh]])}"/>
+    return `<g class="bb-slip"><rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="${f(sh)}" class="bb-paper"/><path class="bb-ln" d="${poly([[sx, sy], [sx + sw, sy], [sx + sw, sy + sh], [sx, sy + sh]])}"/>
       <text font-size="${f(fs)}">${lines.map((l, i) => `<tspan x="${f(sx + pad)}" y="${f(base + i * lh)}">${esc(l)}</tspan>`).join('')}</text><path class="bb-ln thin" d="${ln(sx + pad * .6, rule, sx + sw - pad * .6, rule, .5)}"/>${rows}
       <path class="bb-x" pathLength="1" d="${ln(cx + cb / 2 - o, m0 - o, cx + cb / 2 + o, m0 + o, .4)}"/><path class="bb-x" pathLength="1" d="${ln(cx + cb / 2 + o, m0 - o, cx + cb / 2 - o, m0 + o, .4)}"/></g>`;
   };
@@ -1631,15 +1696,15 @@ function drawDisc(ballots, key, play){
     let foot = ''; for (let x = bx + D * .04, i = 0; x < R - D * .03; x += D * .04, i++) foot += i % 2 ? `M${f(x)} ${f(B - bh * .15)}h.1` : `M${f(x - D * .01)} ${f(B - bh * .15 - D * .01)}l${f(D * .02)} ${f(D * .02)}M${f(x + D * .01)} ${f(B - bh * .15 - D * .01)}l${f(-D * .02)} ${f(D * .02)}`;
     const origin = `transform-origin:${f(bx + (bw + dx) / 2)}px ${f(B)}px`;
     svg.innerHTML = `<defs><clipPath id="bbclip"><rect x="${f(-W)}" y="${f(-H)}" width="${f(W * 3)}" height="${f(H + slotY + slotH / 2)}"/></clipPath></defs>
-      <circle class="bb-disc" cx="${f(cx)}" cy="${f(cy)}" r="${f(D / 2)}" fill="#fff"/>
-      <ellipse class="bb-sh" cx="${f(bx + (bw + dx) / 2)}" cy="${f(B + D * .012)}" rx="${f((bw + dx) * .58)}" ry="${f(D * .03)}" fill="#0D0B52" opacity=".13"/>
+      <circle class="bb-disc" cx="${f(cx)}" cy="${f(cy)}" r="${f(D / 2)}"/>
+      <ellipse class="bb-sh" cx="${f(bx + (bw + dx) / 2)}" cy="${f(B + D * .012)}" rx="${f((bw + dx) * .58)}" ry="${f(D * .03)}" opacity=".13"/>
       <g class="bb-tilt" style="${origin}"><g class="bb-pop" style="${origin}">
-        ${face([[R, yb], [R + dx, yb - dy], [R + dx, B - dy], [R, B]], '#0D0B52')}
-        ${face([[bx, yb], [R, yb], [R, B], [bx, B]], '#221FC4')}
+        ${face([[R, yb], [R + dx, yb - dy], [R + dx, B - dy], [R, B]], 'bb-side')}
+        ${face([[bx, yb], [R, yb], [R, B], [bx, B]], 'bb-front')}
         <path class="bb-em" d="${ln(ex - es, ey - es, ex + es, ey + es, .6) + ln(ex + es, ey - es, ex - es, ey + es, .6)}" style="stroke-width:${f(D * .026)}px"/>
         <path class="bb-mk" d="${foot}" style="stroke-width:${f(Math.max(1.4, D * .006))}px"/>
-        ${face([[bx, yb], [bx + dx, yb - dy], [R + dx, yb - dy], [R, yb]], '#F4F5F1')}
-        <rect x="${f(slotX)}" y="${f(slotY)}" width="${f(slotW)}" height="${f(slotH)}" rx="${f(slotH / 2)}" fill="#0D0B52"/>
+        ${face([[bx, yb], [bx + dx, yb - dy], [R + dx, yb - dy], [R, yb]], 'bb-lid')}
+        <rect x="${f(slotX)}" y="${f(slotY)}" width="${f(slotW)}" height="${f(slotH)}" rx="${f(slotH / 2)}" class="bb-slot"/>
         <g clip-path="url(#bbclip)">${ballots[front] ? slipSvg(ballots[front]) : ''}</g>
         <path class="bb-ln" d="${ln(slotX + slotH / 2, slotY + slotH, slotX + slotW - slotH / 2, slotY + slotH, .3)}"/>
       </g></g>`;
@@ -1775,6 +1840,17 @@ readRoute();
 renderAll();
 matchMedia('(max-width: 520px)').addEventListener('change', renderBar);
 [['#clothTop', 7, 'ngnpnrgnpgnr'], ['#clothFoot', 19, 'cgcpcrgcpcgr']].forEach(([q, seed, order]) => {const el = $(q); if (el) el.innerHTML = cloth(seed, order)});
+/* palette switcher (prototype, until one palette is picked): Now, A, B or C, kept on this device. The palettes are CSS only
+   (style.css, data-palette on <html>), so switching repaints the page, the weave and the ballot box without redrawing */
+{
+  const PAL = [['', 'Now'], ['a', 'A', 'Cobalt'], ['b', 'B', 'Indelible'], ['c', 'C', 'Notice']], root = document.documentElement;
+  const box = document.createElement('div'); box.className = 'pal'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Colour palette (prototype)');
+  const draw = () => {const cur = root.dataset.palette || '';
+    box.innerHTML = '<span>Colours</span>' + PAL.map(([k, l, n]) => `<button type="button" data-pal="${k}" aria-pressed="${cur === k}"${n ? ` title="${l}: ${n}"` : ''}>${l}${n && cur === k ? ' ' + n : ''}</button>`).join('')};
+  box.addEventListener('click', e => {const b = e.target.closest('[data-pal]'); if (!b) return; e.stopPropagation(); const k = b.dataset.pal;
+    if (k) root.dataset.palette = k; else delete root.dataset.palette; store.set('palette', k || null); draw()});
+  draw(); document.body.append(box); document.body.classList.add('has-pal');
+}
 }
 
 </script>
