@@ -66,8 +66,6 @@ button,select,input,textarea{font:inherit;color:inherit}
 #vote{--ground:var(--g-vote)}#candidates,#promises,#chambers,#history{--ground:var(--g-who)}#checks,#prebunk{--ground:var(--g-true)}
 #newsroom{--ground:var(--g-claim);color-scheme:var(--claim-scheme)}
 [data-page=vote]{--ground:var(--g-vote)}[data-page=who]{--ground:var(--g-who)}[data-page=true]{--ground:var(--g-true)}[data-page=claim]{--ground:var(--g-claim)}
-.nav a:not(.on){box-shadow:inset 0 0 0 1px var(--line)}
-.nav a[data-page=claim]:not(.on){color:var(--claim-ink);border-color:transparent}
 .band{background:var(--ground,var(--paper));color:var(--ink)}
 h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(26px,6.2vw,34px);font-weight:800;letter-spacing:-.01em}
@@ -77,10 +75,20 @@ h3{font-size:19px;font-weight:700}
 .num{font-family:var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* menubar */
+/* menubar, 9 Dec 2026: a trail (election.watch › country) on the left, the four pages, then Join. It spans the cover's
+   1080px, so its left edge meets the cover's. From 1000px it is one row; narrower, the pages drop to a second row */
 .bar{position:sticky;top:0;z-index:20;background:var(--paper)}
-.bar .row{display:flex;align-items:center;gap:10px;min-height:58px}
-.brand{text-decoration:none;color:var(--ink);flex:1}
+.bar .wrap{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"trail join" "nav nav";align-items:center;column-gap:14px}
+.trail{grid-area:trail;display:flex;align-items:baseline;gap:0 10px;padding:9px 0;min-width:0}
+.brand{text-decoration:none;color:var(--ink);flex:none}
+.trail .sep{font-family:var(--display);font-weight:700;font-size:24px;line-height:1;color:var(--muted);transform:translateY(1px)}
+.cty-w{position:relative;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.cty-l{font-family:var(--display);font-stretch:108%;font-weight:700;font-size:22px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.cty-w .caret{width:12px;height:8px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cty{position:absolute;inset:-12px -8px;width:auto;height:auto;opacity:0;cursor:pointer;font-size:16px;border:0;appearance:none}
+.cty-w:hover .cty-l{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cty-w:has(.cty:focus-visible){outline:2px solid var(--ink);outline-offset:6px}
+.bar .wa{grid-area:join}
 /* the logo: election.watch by Plus, text only (the woven square mark was dropped on 7 Dec 2026). The dot is the one red pen mark; "by Plus" carries the Plus mark */
 .ew{display:flex;align-items:center;gap:9px}
 .ew .wm{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
@@ -91,19 +99,24 @@ h3{font-size:19px;font-weight:700}
 footer .ew{margin-bottom:18px}footer .ew b{font-size:30px}footer .ew .by{color:inherit;opacity:.8;font-size:14px}footer .ew .by svg{color:currentColor;width:14px;height:14px}
 .ic{display:block;width:30px;height:30px;margin:0 0 8px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .morebtn{margin:12px 0 4px}
-.cty{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:0;padding:0 28px 0 10px;height:44px;font-weight:700;font-size:15px;
-  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
-  background-position:right 14px top 19px,right 9px top 19px;background-size:5px 5px;background-repeat:no-repeat}
 .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:var(--wa-ink);font-weight:700;text-decoration:none;
   min-height:44px;padding:0 14px;border:0;cursor:pointer;white-space:nowrap}
 .wa svg{width:20px;height:20px;flex:none}
 .wa:hover{filter:brightness(.95)}
-.nav{display:flex;gap:3px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.nav{grid-area:nav;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line);padding:6px 0 8px}
 .nav::-webkit-scrollbar{display:none}
-/* the menu names the four pages; it fills the width as four colour blocks; on a phone it runs edge to edge so it fits 375px */
-.nav a{flex:1 0 auto;text-align:center;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ink);border:0;padding:8px 6px;background:var(--ground,var(--card))}
-.nav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.proto{background:var(--warn-soft);color:var(--ink);font-size:13.5px;padding:7px 0}
+/* the four pages as words, not blocks: each page's ground shows on hover and on the page you are on, with an ink rule
+   under it; Send a claim keeps its highlighter yellow throughout */
+.nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;font-size:14.5px;font-weight:700;text-decoration:none;color:var(--ink)}
+.nav a:hover{background:var(--ground)}
+.nav a.on{background:var(--ground);box-shadow:inset 0 -3px 0 var(--ink)}
+.nav a[data-page=claim]{background:var(--g-claim);color:var(--claim-ink)}
+.nav a[data-page=claim].on{box-shadow:inset 0 -3px 0 var(--claim-ink)}
+@media(min-width:1000px){
+  .bar .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"trail nav join"}
+  .nav{border-top:0;padding:0;justify-content:flex-end;gap:4px}.nav a{flex:none;min-height:44px}
+}
+.proto{background:var(--warn-soft);color:var(--ink);font-size:13.5px;padding:7px 0}.proto .wrap{max-width:1080px}
 .proto b{color:var(--warn)}
 
 /* cover: ballot fan, giant countdown, key dates */
@@ -334,10 +347,9 @@ footer h2{color:var(--paper)}
 footer .wa{margin-top:16px}
 
 @media(max-width:600px){
-  .bar .row{gap:7px}.bar .ew b{font-size:17.5px}.bar .ew{gap:7px}.bar .ew .by{font-size:11.5px}
+  .trail{gap:0 7px}.bar .ew b{font-size:17.5px}.bar .ew{gap:7px}.bar .ew .by{font-size:11.5px}.trail .sep{font-size:19px}.cty-l{font-size:17.5px}
   .bar .wa{padding:0 12px}
 .wa{white-space:normal;text-align:left;padding:8px 14px}
-  .cty{font-size:14px;max-width:140px;padding-right:24px;padding-left:8px}
   .ctx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctx div:last-child:nth-child(odd){grid-column:1/-1}
   .board{grid-template-columns:minmax(0,1fr)}
   .fcols{grid-template-columns:minmax(0,1fr)}
@@ -354,7 +366,8 @@ footer .wa{margin-top:16px}
 #claimFb:empty{display:none}
 #candNone .btn{margin-top:8px}
 @media(max-width:740px){.bar .wa{padding:0 12px}}
-@media(max-width:520px){.nav{margin:0 -18px;gap:2px}.nav a{padding:9px 3px}.tabs.sub a{padding:0 5px}}
+@media(max-width:520px){.nav{margin:0 -18px;gap:2px;padding:4px 6px 6px}.nav a{padding:0 4px;font-size:13.5px}
+  .bar .wa{width:44px;padding:0}.bar .wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tabs.sub a{padding:0 5px}}
 .wl{display:grid;gap:10px;margin-top:12px}
 .wl div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .wl b{flex-basis:100%;font-size:15px}
@@ -391,12 +404,13 @@ footer .wa{margin-top:16px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/><path d="M10 9.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.5-.7 1v.3"/><path d="M12 14.6v.1"/></symbol><symbol id="i-vote" viewBox="0 0 24 24"><path d="M4 11h16v9H4z"/><path d="M8.5 11V4h7v7"/><path d="M10.5 7.4l1.2 1.2 2-2.4"/><path d="M8 15h8"/></symbol><symbol id="i-chamber" viewBox="0 0 24 24"><path d="M3.5 18.5a8.5 8.5 0 0 1 17 0"/><path d="M7.5 18.5a4.5 4.5 0 0 1 9 0"/><path d="M12 7v13"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4v3.5H8"/><path d="M12 8v4.3l2.8 1.8"/></symbol><symbol id="i-promise" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9z"/><path d="M7 5H5v15.5h14V5h-2"/><path d="M8.5 13.2l2.4 2.4 4.6-5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3L20.5 20.5"/><path d="M7.8 10.6l1.9 1.9 3.3-3.7"/></symbol><symbol id="i-cand" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 16c.6-1.5 1.6-2.2 3-2.2s2.4.7 3 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol><symbol id="i-claim" viewBox="0 0 24 24"><path d="M20.5 3.5L3.5 10.3l6.6 2.6 2.6 6.6z"/><path d="M10.1 12.9l10.4-9.4"/></symbol><symbol id="i-prebunk" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.7-7 9.8-4.1-2.1-7-5.5-7-9.8V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.6"/></symbol><symbol id="plusmark" viewBox="0 0 100 100"><g fill="currentColor"><rect x="29" y="5" width="19" height="24"/><rect x="52" y="5" width="20" height="43"/><rect x="52" y="31" width="42" height="17"/><rect x="6" y="31" width="42" height="17"/><rect x="6" y="52" width="42" height="17"/><rect x="29" y="52" width="19" height="43"/><rect x="52" y="52" width="42" height="17"/></g><rect x="52" y="72" width="20" height="23" fill="var(--signal)"/></symbol></svg>
 <header class="bar">
   <div class="wrap">
-    <div class="row">
+    <div class="trail">
       <a class="brand ew" href="#top" data-go="" aria-label="election.watch by Plus, home"><span class="wm"><b>election<i>.</i>watch</b><span class="by">by <svg aria-hidden="true"><use href="#plusmark"/></svg>Plus</span></span></a>
-      <label class="sr" for="cty">Country</label><select id="cty" class="cty"></select>
-      <a id="barShare" class="wa" href="#">Share</a>
+      <span class="sep" aria-hidden="true">›</span>
+      <span class="cty-w"><span class="cty-l" id="ctyL" aria-hidden="true"></span><svg class="caret" aria-hidden="true" viewBox="0 0 12 8"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg><label class="sr" for="cty">Country</label><select id="cty" class="cty"></select></span>
     </div>
     <nav class="nav" aria-label="Pages" id="nav"></nav>
+    <a id="barShare" class="wa" href="#">Share</a>
   </div>
 </header>
 <div class="proto"><div class="wrap"><b>Prototype.</b> Figures carry their source; anything marked <span class="badge sample">Sample</span> or <span class="badge tbc">To confirm</span> is not yet verified.</div></div>
@@ -1211,9 +1225,11 @@ function copy(text, btn){
 const JOIN = 'Join us', JOIN_TO = "Join us: PesaCheck's WhatsApp channel";
 const joinBtn = (id = '') => `<a ${id ? `id="${id}" ` : ''}class="wa" href="${esc(Q.pesacheck.channel)}" target="_blank" rel="noopener" aria-label="${esc(JOIN_TO)}" title="${esc(JOIN_TO)}">${WA}<span>${JOIN}</span></a>`;
 const waTo = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+/* the bar reads as a trail, election.watch › South Africa: the country is a native select laid invisibly over its own name,
+   so it is as wide as the name, reads as text and still opens the phone's own picker (9 Dec 2026) */
 function renderBar(){
-  const narrow = matchMedia('(max-width: 520px)').matches;   /* phones: SA / NG / KE, so the logo keeps its room */
-  $('#cty').innerHTML = Object.values(Q.countries).map(c => `<option value="${c.code}" ${c.code === S.c ? 'selected' : ''} aria-label="${esc(c.name)}">${esc(narrow ? c.abbr || c.code.toUpperCase() : c.name)}</option>`).join('');
+  $('#cty').innerHTML = Object.values(Q.countries).map(c => `<option value="${c.code}" ${c.code === S.c ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#ctyL').textContent = Q.countries[S.c].name;
   $('#barShare').outerHTML = joinBtn('barShare');
 }
 
@@ -1248,7 +1264,7 @@ function renderCover(){
        <div class="when">Polls open ${esc(fmtLocal(e.date, c.tz))} (${esc(c.tzName)})</div>`;
   $('#cover').innerHTML = `<div class="wrap hero">
     <div class="h-text">
-      <div class="k">${esc(c.name)} · ${esc(e.name)}${e.status === 'tbc' ? ' <span class="badge">Date to confirm</span>' : ''}</div>
+      <div class="k">${esc(e.name)}${e.status === 'tbc' ? ' <span class="badge">Date to confirm</span>' : ''}</div>
       ${els.length > 1 ? `<div class="els" role="group" aria-label="Choose an election">${elOrder(els).map(x => `<button data-el="${x.id}" class="${elPast(x) ? 'past' : ''}" aria-pressed="${x === c.el}"><b>${esc(x.short)}</b><span>${esc(elLabel(x))}</span></button>`).join('')}</div>` : ''}
       <h1>${past ? 'You voted. Now keep watch.' : 'Know before you vote.'}</h1>
       <p class="sub">${esc(past ? (c.coverPast || `Voting took place on ${fmtDate(e.date)}. Ask the winners what they will do first, what it will cost and when they will report back.`) : (c.coverPre || ''))}</p>
@@ -1710,7 +1726,7 @@ function drawDisc(ballots, key, play){
 
 function renderAll(){renderBar(); renderCover(); renderAsk(); renderVote(); renderChambers(); renderHistory(); renderPromises(); renderChecks(); renderCandidates(); renderNewsroom(); renderPrebunk(); renderFooter(); elNotes(); syncURL(); showPage()}
 /* home shows the cover with its tiles; a page shows one section, topped by the way home (naming the election, since the
-   cover is gone) and, on pages with more than one section, the others as tabs */
+   cover is gone; the country is in the bar's trail) and, on pages with more than one section, the others as tabs */
 function showPage(moved){
   const pg = S.sec ? pageOf(S.sec) : null, c = C(), e = c.election;
   document.body.dataset.view = pg ? pg.id : 'home';
@@ -1721,7 +1737,7 @@ function showPage(moved){
   if (pg){
     const x = $('#' + S.sec), secs = pageSecs(pg); let row = x.querySelector('.crumb');
     if (!row){row = document.createElement('div'); row.className = 'crumb'; x.querySelector('.wrap').prepend(row)}
-    row.innerHTML = `<a class="home" href="${esc(hrefFor(null))}" data-go=""><span aria-hidden="true">‹ </span>${esc(c.name)} · ${esc(e.name)}${c.el ? `<small>${esc(elLabel(c.el))}</small>` : ''}</a>
+    row.innerHTML = `<a class="home" href="${esc(hrefFor(null))}" data-go=""><span aria-hidden="true">‹ </span>${esc(e.name)}${c.el ? `<small>${esc(elLabel(c.el))}</small>` : ''}</a>
       ${secs.length > 1 ? `<div class="tabs sub" role="group" aria-label="${esc(pg.title)}">${secs.map(k => `<a href="${esc(hrefFor(k))}" data-go="${k}" aria-current="${k === S.sec ? 'page' : 'false'}">${esc(SEC[k][1])}</a>`).join('')}</div>` : ''}`;
   }
   document.title = `${c.name}: ${pg ? SEC[S.sec][1] : 'know before you vote'} · election.watch by Plus`;
@@ -1789,7 +1805,6 @@ document.addEventListener('click', e => {
 (Q.site.hide || []).forEach(id => document.getElementById(id)?.remove());
 readRoute();
 renderAll();
-matchMedia('(max-width: 520px)').addEventListener('change', renderBar);
 [['#clothTop', 7, 'ngnpnrgnpgnr'], ['#clothFoot', 19, 'cgcpcrgcpcgr']].forEach(([q, seed, order]) => {const el = $(q); if (el) el.innerHTML = cloth(seed, order)});
 }
 
