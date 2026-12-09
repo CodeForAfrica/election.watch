@@ -1166,7 +1166,9 @@ const SEC = {vote: ['how-to-vote', 'How to vote'], candidates: ['candidates', 'C
 const onPage = id => !!(SEC[id] && document.getElementById(id));   /* a section switched off in site.hide has left the page */
 const pageOf = sec => PAGES.find(p => p.secs.includes(sec));
 const pageSecs = p => p.secs.filter(onPage);
-const pagesShown = () => PAGES.filter(p => pageSecs(p).length);
+/* once the chosen election has taken place, How to vote moves to the end of the menu and of the home tiles (9 Dec 2026) */
+const votePast = () => {const d = C().election.date; return !!d && Date.now() >= new Date(d).getTime()};
+const pagesShown = () => {const ps = PAGES.filter(p => pageSecs(p).length); return votePast() ? [...ps.filter(p => p.id !== 'vote'), ...ps.filter(p => p.id === 'vote')] : ps};
 let ROUTE = null, BASE = '';   /* ROUTE: 'path' on the hosted site, 'hash' when opened as #/kenya/…, null in a preview (address left alone) */
 function readRoute(){
   const find = s => Object.values(Q.countries).find(x => x.slug === s || x.code === s);
