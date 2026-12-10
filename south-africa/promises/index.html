@@ -261,17 +261,6 @@ pre.box{background:var(--card);border:1px solid var(--line);padding:12px;font-si
 .wd figcaption{display:grid;gap:1px;line-height:1.25}
 .wd figcaption b{font-size:14.5px}
 .wd figcaption span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.wf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;margin:8px 0 8px;align-items:start}
-.wf figure{margin:0;display:grid;gap:8px}
-.wf figcaption{display:grid;gap:1px;line-height:1.3}
-.wf figcaption b{font-size:14.5px}
-.wf figcaption span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.wf svg{width:100%;height:auto;display:block}
-.wf-w{fill:var(--accent)}.wf-o{fill:color-mix(in srgb,var(--ink) 20%,var(--ground,var(--paper)))}.wf-k{fill:none;stroke:var(--signal);stroke-width:1.5}
-.wfk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 4px;font-size:14px}
-.wfk span{display:inline-flex;align-items:center;gap:7px}
-.wfk i{width:11px;height:11px;flex:none;border-radius:1.5px;box-sizing:border-box}
-.wfk .w{background:var(--accent)}.wfk .o{background:color-mix(in srgb,var(--ink) 20%,var(--ground,var(--paper)))}.wfk .k{border:1.5px solid var(--signal)}
 .hung{display:inline-block;font-weight:700;font-size:13px;padding:2px 7px;background:var(--warn-soft);color:var(--warn)}
 .maj{display:inline-block;font-weight:700;font-size:13px;padding:2px 7px;background:var(--ok-soft);color:var(--ok)}
 
@@ -945,7 +934,7 @@ window.QFYC = {
       /* Women on the ballot (9 Dec 2026, Kenya first). The chambers come from chambers[].women above; nominations are sample
          numbers until the parties' lists are published, with the parties lettered so no real party is given a made-up figure */
       womenBallot: {
-        lede: 'Representation lags. Kenya\'s constitution says no more than two-thirds of an elected body may be of one gender (Article 81(b)), so at least one seat in three should go to women. Red marks that third: squares outlined in red are the seats each chamber is still short, and the red tick on each ring is the one-third point.',
+        lede: 'Representation lags. Kenya\'s constitution says no more than two-thirds of an elected body may be of one gender (Article 81(b)), so at least one seat in three should go to women. The red tick on each ring marks that third.',
         rule: {share: 1 / 3, source: SRC.KESW},
         nominations: {status: 'sample',
           note: 'Made-up numbers until the parties publish their lists (nominations run 29 May to 11 June 2027), so the parties are lettered, not named. Each ring asks: if every nominee won, would women hold one seat in three?',
@@ -1393,9 +1382,7 @@ function renderVote(){
 /* ---------- Women on the ballot (9 Dec 2026): each chamber against the one-third line, who the parties nominate (sample
    until the lists are in) and who is registered. Small multiples, one donut per chamber, party or seat (his ask, 9 Dec
    2026): women's share as one hue on the soft ring, the one-third line as a red tick across the ring, and the figure and
-   the count written under each, so they read without the colour. The chambers are waffles instead (10 Dec 2026): one
-   square per seat, same square size in every chamber, filled in reading order with women first, then the seats still
-   short of one in three outlined in red, then the rest, so the end of the red run is the one-third seat. ---------- */
+   the count written under each, so they read without the colour. ---------- */
 const nf = n => Number(n).toLocaleString('en-GB');
 const pctTxt = p => p.toFixed(1).replace(/\.0$/, '') + '%';
 function ring(p, floor, lab){
@@ -1410,13 +1397,6 @@ function ring(p, floor, lab){
 }
 const donuts = (rows, floor) => `<div class="wd">${rows.map(x => {const p = x.of ? x.n / x.of * 100 : 0;
   return `<figure>${ring(p, floor, `${x.label}: ${pctTxt(p)} women, ${nf(x.n)} of ${nf(x.of)}`)}<figcaption><b>${esc(x.label)}</b><span>${nf(x.n)} of ${nf(x.of)}${x.sub ? `<br>${esc(x.sub)}` : ''}</span></figcaption></figure>`}).join('')}</div>`;
-function waffle(n, short, of, lab){
-  const K = 25, P = 12, Q = 10, at = i => [(i % K) * P, Math.floor(i / K) * P];
-  const sq = (i, out) => {const [x, y] = at(i); return out ? `<rect x="${x + .75}" y="${y + .75}" width="${Q - 1.5}" height="${Q - 1.5}" rx="1"/>` : `<rect x="${x}" y="${y}" width="${Q}" height="${Q}" rx="1.5"/>`};
-  const run = (a, b, cls, t) => b > a ? `<g class="wf-${cls}"><title>${esc(t)}</title>${Array.from({length: b - a}, (_, k) => sq(a + k, cls === 'k')).join('')}</g>` : '';
-  return `<svg viewBox="0 0 ${K * P - (P - Q)} ${Math.ceil(of / K) * P - (P - Q)}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>
-    ${run(0, n, 'w', `Women: ${nf(n)} seats`)}${run(n, n + short, 'k', `Short of one in three: ${nf(short)} seats`)}${run(n + short, of, 'o', `Other seats: ${nf(of - n - short)}`)}</svg>`;
-}
 function renderWomen(){
   const box = $('#women .body'); if (!box) return;
   const c = C(), w = c.womenBallot; if (!w){box.innerHTML = ''; return}
@@ -1426,9 +1406,7 @@ function renderWomen(){
   $('#women .lede').textContent = w.lede;
   box.innerHTML = `
     <h3>Where the chambers stand</h3>
-    <div class="wfk" aria-hidden="true"><span><i class="w"></i>Women</span>${ch.some(x => need(x.women.of || x.total) > x.women.n) ? '<span><i class="k"></i>Short of one in three</span>' : ''}<span><i class="o"></i>Other seats</span></div>
-    <div class="wf">${ch.map(x => {const of = x.women.of || x.total, n = x.women.n, t = need(of), k = Math.max(0, t - n), p = pctTxt(n / of * 100);
-      return `<figure><figcaption><b>${esc(x.name)}</b><span>${nf(n)} women of ${nf(of)} seats (${p}) · ${k ? `${k} short of ${nf(t)}` : 'one in three reached'}</span></figcaption>${waffle(n, k, of, `${x.name}: women hold ${nf(n)} of ${nf(of)} seats (${p}). ${k ? `${k} more would reach one in three (${nf(t)}).` : 'One in three reached.'}`)}</figure>`}).join('')}</div>
+    ${donuts(ch.map(x => {const of = x.women.of || x.total, k = need(of) - x.women.n; return {label: x.name, n: x.women.n, of, sub: k > 0 ? `${k} short of ${need(of)}` : `one in three reached`}}), f)}
     <p class="small">${ch.map(x => `${esc(x.name)}: ${esc(x.women.note || '')}`).join(' ')}</p>
     ${srcLine([w.rule.source, ...ch.map(x => x.women.source)].filter((x, i, a) => a.findIndex(y => y.url === x.url) === i))}
     <h3>Who the parties nominate${badge(nm)}</h3>
