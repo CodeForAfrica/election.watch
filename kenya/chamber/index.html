@@ -741,6 +741,15 @@ const SRC = {
   KEW: {t: 'Nation, 2026 Economic Survey (via search)', url: 'https://nation.africa/kenya/news/gender/63-years-to-parity-women-are-entering-leadership-but-the-top-jobs-remain-out-of-reach-5673814'},
   KESW: {t: 'International IDEA gender quotas database (via search)', url: 'https://idea.int/data-tools/data/gender-quotas-database/country?country=116'},
   KEMAJ: {t: 'Kenyans.co.ke, 12 Feb 2025', url: 'https://www.kenyans.co.ke/news/108898-wetangula-rules-national-assembly-majority-after-court-damnation'},
+  ZAQ: {t: 'International IDEA gender quotas database: South Africa', url: 'https://www.idea.int/data-tools/data/gender-quotas-database/country?country=207'},
+  ZACLR: {t: 'SAnews, 13 Nov 2026: councillors elected', url: 'https://www.sanews.gov.za/south-africa/iec-gazettes-names-councillors-elected-2026-local-government-polls'},
+  ZACAND: {t: 'IEC: 136 790 candidates certified for 2026', url: 'https://www.elections.org.za/content/About-Us/News/Electoral-Commission-Certifies-136-790-Candidates-to-Contest-the-2026-Local-Government-Elections/'},
+  ZAREG: {t: 'IEC voter registration statistics, 29 Sep 2026', url: 'https://www.elections.org.za/pw/StatsData/Voter-Registration-Statistics'},
+  EISA24: {t: 'EISA Journal of African Elections, 2024: turnout by gender (IEC data)', url: 'https://www.eisa.org/storage/2024/12/2024-journal-of-african-elections-v23n2-voter-turnout-elections-eisa.pdf'},
+  NGNGP: {t: 'National Bureau of Statistics paper on the National Gender Policy, 2016 (UN Statistics Division)', url: 'https://unstats.un.org/unsd/gender/Finland_Oct2016/Documents/Nigeria_paper.pdf'},
+  NGSEATS: {t: 'Daily Trust, 3 Nov 2026: reserved seats bill', url: 'https://dailytrust.com/?p=1972164'},
+  NGDT: {t: 'Daily Trust, 15 Sep 2026: women on INEC\'s final list (allAfrica)', url: 'https://allafrica.com/stories/202609150120.html'},
+  NGREG: {t: 'TheNigeriaLawyer, 6 Oct 2026: INEC register by gender', url: 'https://thenigerialawyer.com/?p=474331'},
   KEREGG: {t: 'The Standard, 2022: register by gender (via search)', url: 'https://www.standardmedia.co.ke/evewoman/opinion/article/2001453430/let-us-embrace-electronic-electoral-system-to-boost-voter-turnout'},
   KEDEC: {t: 'The Star, 12 Jan 2026', url: 'https://www.the-star.co.ke/news/infographics/2026-01-12-leaders-who-have-so-far-declared-to-run-for-president-in-2027'}
 };
@@ -810,6 +819,16 @@ window.QFYC = {
           age: {label: 'Aged 18 to 34', value: '8.5%', pct: 8.5, note: '33 of 387 occupied seats in June 2025.', source: SRC.PMG}},
         ...ZA_METROS.map(m => ({id: m.id, name: m.name + ' council (elected 2026)', short: m.short, total: m.seats, parties: m.parties, source: m.source, women: ZA_COUNCIL_WOMEN, age: ZA_COUNCIL_AGE}))
       ],
+      womenBallot: {
+        lede: 'Representation lags. South African law asks every party to seek to ensure that half the candidates on its council list are women, evenly spread through the list (Municipal Structures Act). It covers party lists, not ward candidates. The red tick on each ring marks half, the benchmark used here for every chamber.',
+        rule: {share: .5, word: 'half', reached: 'half reached', kind: 'target', source: SRC.ZAQ},
+        elected: [{label: 'Councillors, 2026', pct: 33.6}, {label: 'PR councillors', pct: 39.7}, {label: 'Ward councillors', pct: 26.8, note: 'Councillors declared elected in November 2026, all councils nationally; the split by metro is not yet published.', source: SRC.ZACLR}],
+        nominations: {title: 'Who the parties nominated: 2026 local elections',
+          note: 'Final candidate lists certified by the IEC. Party lists (PR) are where the law asks for half. A breakdown by party is added when it is published.',
+          seat: [{label: 'All candidates', n: 51527, of: 136790}, {label: 'Party lists (PR)', pct: 44}, {label: 'Ward candidates', pct: 35}], seatTitle: 'By ballot', source: SRC.ZACAND},
+        register: {title: 'Who is registered to vote, 2026', y: 2026, women: 16155730, men: 13075078, note: 'IEC figures as at 29 September 2026.', source: SRC.ZAREG},
+        turnout: {text: 'Turnout by gender: not yet published for 2026. In the 2024 national elections, 62% of registered women voted against 55% of registered men, and women cast 58% of the votes.', source: SRC.EISA24}
+      },
       historySource: [{t: 'Wikipedia election pages, 1994 to 2026', url: 'https://en.wikipedia.org/wiki/Elections_in_South_Africa'}, SRC.SAN],
       history: [
         {y: 2026, type: 'local', winner: 'ANC largest, about 30.8%', turnout: 52, note: 'Seven of eight metros hung; coalitions elect mayors in Johannesburg, Tshwane, Ekurhuleni and eThekwini.', key: true},
@@ -873,6 +892,17 @@ window.QFYC = {
           women: {pct: 4.2, n: 15, of: 356, note: 'Of 356 filled seats, September 2026. Nigeria ranks 177th in the world for women in parliament.', source: SRC.NGW},
           age: {label: 'Aged 35 or under (elected 2023)', value: '3.9%', pct: 3.9, note: '14 of 360 members after the 2023 election.', source: SRC.NGY}}
       ],
+      womenBallot: {
+        lede: 'Representation lags. Nigeria\'s National Gender Policy sets a target of at least 35% of elective positions for women. It is a policy target, not a law. The red tick on each ring marks it. A bill to add seats reserved for women was still before the National Assembly in November 2026.',
+        rule: {share: .35, word: 'the 35% target', reached: '35% target reached', kind: 'target', source: [SRC.NGNGP, SRC.NGSEATS]},
+        nominations: {title: 'Who the parties nominate: 16 January 2027',
+          note: 'Counted by Daily Trust from the party and gender fields in INEC\'s final list of candidates (12 September 2026). Governorship and State Assembly candidates (6 February) have no national count by gender yet.',
+          seat: [['President', 2, 18], ['Vice President', 4, 18], ['Senate', 123, 1303], ['House of Reps', 346, 3560]], seatTitle: 'By office',
+          party: [['APC', 29, 360], ['ADC', 18, 346], ['NDC', 19, 330], ['PDP', 22, 316], ['SDP', 33, 257], ['ADP', 30, 256], ['LP', 22, 170], ['APM', 42, 312], ['Accord', 15, 159], ['PRP', 1, 100]],
+          partyTitle: 'By party, House of Representatives', source: SRC.NGDT},
+        register: {title: 'Who is registered to vote, 2027', y: 2027, women: 49900497, men: 53528218, note: 'INEC\'s figures of 6 October 2026. The register can still change before the vote.', source: SRC.NGREG},
+        turnout: 'Turnout by gender: INEC has not published it. It is added here if INEC or an observer group publishes it.'
+      },
       historySource: [{t: 'Wikipedia presidential election pages, 1959 to 2023', url: 'https://en.wikipedia.org/wiki/Elections_in_Nigeria'}],
       history: [
         {y: 2023, type: 'national', winner: 'Bola Tinubu (APC), 36.6%', turnout: 26.7, note: 'Lowest turnout on record; first national use of BVAS and the IReV results portal.', key: true},
@@ -935,13 +965,13 @@ window.QFYC = {
          numbers until the parties' lists are published, with the parties lettered so no real party is given a made-up figure */
       womenBallot: {
         lede: 'Representation lags. Kenya\'s constitution says no more than two-thirds of an elected body may be of one gender (Article 81(b)), so at least one seat in three should go to women. The red tick on each ring marks that third.',
-        rule: {share: 1 / 3, source: SRC.KESW},
+        rule: {share: 1 / 3, word: 'one seat in three', reached: 'one in three reached', kind: 'rule', source: SRC.KESW},
         nominations: {status: 'sample',
           note: 'Made-up numbers until the parties publish their lists (nominations run 29 May to 11 June 2027), so the parties are lettered, not named. Each ring asks: if every nominee won, would women hold one seat in three?',
           party: [['Party A', 24, 180], ['Party B', 41, 150], ['Party C', 38, 96], ['Party D', 12, 80], ['Party E', 9, 30], ['Party F', 22, 60]],
           seat: [['MCA', 980, 8200], ['MP', 160, 1600], ['Senator', 28, 300], ['Governor', 18, 260], ['President', 1, 6]],
           reserved: 'County Woman Representative is left out: its 47 seats are open only to women, so counting them would hide the gap on the other ballots.',
-          county: 'By county: the 47 counties are added when the lists are published.', source: SRC.KEGAZ},
+          county: 'By county: the 47 counties are added when the lists are published.', source: SRC.KEGAZ, sourceLabel: 'Nomination dates'},
         register: {y: 2022, women: 10865569, men: 11254889, source: SRC.KEREGG},
         turnout: 'Turnout by gender: we have not found it in IEBC\'s published results. It is added here if the IEBC or an observer group publishes it.'
       },
@@ -1395,29 +1425,38 @@ function ring(p, floor, lab){
       ${floor ? `<path d="M${xy(r - sw / 2 - 3)}L${xy(r + sw / 2 + 3)}" stroke="var(--signal)" stroke-width="2.5" stroke-linecap="round"/>` : ''}</g>
     <text x="50%" y="50%" dy=".35em" text-anchor="middle">${pctTxt(p)}</text></svg>`;
 }
-const donuts = (rows, floor) => `<div class="wd">${rows.map(x => {const p = x.of ? x.n / x.of * 100 : 0;
-  return `<figure>${ring(p, floor, `${x.label}: ${pctTxt(p)} women, ${nf(x.n)} of ${nf(x.of)}`)}<figcaption><b>${esc(x.label)}</b><span>${nf(x.n)} of ${nf(x.of)}${x.sub ? `<br>${esc(x.sub)}` : ''}</span></figcaption></figure>`}).join('')}</div>`;
+const donuts = (rows, floor) => `<div class="wd">${rows.map(x => {const p = x.pct ?? (x.of ? x.n / x.of * 100 : 0), cnt = x.of ? `${nf(x.n)} of ${nf(x.of)}` : '';
+  return `<figure>${ring(p, floor, `${x.label}: ${pctTxt(p)} women${cnt ? ', ' + cnt : ''}`)}<figcaption><b>${esc(x.label)}</b><span>${cnt}${cnt && x.sub ? '<br>' : ''}${esc(x.sub || '')}</span></figcaption></figure>`}).join('')}</div>`;
+/* womenBallot per country (src/data.js), every block optional: rule {share, word, kind: 'rule' | 'target', source} sets the
+   red tick and the "short of" counts (no rule, no tick); elected [] adds sourced shares that are not a chamber (pct only is
+   fine, never back-calculated into counts); nominations {title, status, note, party, partyTitle, seat, seatTitle, source}; register {title, y,
+   women, men | pct, source}; turnout (text, or {text, source}). Rows are [label, n, of] or {label, n, of, pct, sub}. */
+const ruleWord = () => {const r = C().womenBallot?.rule; return r ? r.word || 'one in three' : ''};
 function renderWomen(){
   const box = $('#women .body'); if (!box) return;
   const c = C(), w = c.womenBallot; if (!w){box.innerHTML = ''; return}
-  const f = w.rule.share, need = n => Math.ceil(n * f - 1e-9), nm = w.nominations;
-  const ch = (c.chambers || []).filter(x => x.women && x.women.n), r = w.register;
-  const rows = list => list.map(([label, n, of]) => ({label, n, of}));
-  $('#women .lede').textContent = w.lede;
+  const R = w.rule, f = R ? R.share : 0, word = ruleWord(), need = n => Math.ceil(n * f - 1e-9), nm = w.nominations, r = w.register;
+  const rows = list => (list || []).map(x => Array.isArray(x) ? {label: x[0], n: x[1], of: x[2]} : x);
+  const srcs = list => list.flat().filter(x => x && x.t).filter((x, i, a) => a.findIndex(y => (y.url || y.t) === (x.url || x.t)) === i);
+  const ch = (c.chambers || []).filter(x => x.women && x.women.n);
+  const chRows = ch.map(x => {const of = x.women.of || x.total, k = need(of) - x.women.n;
+    return {label: x.name, n: x.women.n, of, sub: !f ? '' : k > 0 ? `${k} short of ${nf(need(of))}` : R.reached || `${word} reached`}});
+  const el = rows(w.elected), tu = typeof w.turnout === 'string' ? {text: w.turnout} : w.turnout;
+  $('#women .lede').textContent = w.lede || '';
   box.innerHTML = `
-    <h3>Where the chambers stand</h3>
-    ${donuts(ch.map(x => {const of = x.women.of || x.total, k = need(of) - x.women.n; return {label: x.name, n: x.women.n, of, sub: k > 0 ? `${k} short of ${need(of)}` : `one in three reached`}}), f)}
-    <p class="small">${ch.map(x => `${esc(x.name)}: ${esc(x.women.note || '')}`).join(' ')}</p>
-    ${srcLine([w.rule.source, ...ch.map(x => x.women.source)].filter((x, i, a) => a.findIndex(y => y.url === x.url) === i))}
-    <h3>Who the parties nominate${badge(nm)}</h3>
-    <p class="small">${esc(nm.note)}</p>
-    <h4>By party</h4>${donuts(rows(nm.party).sort((a, b) => b.n / b.of - a.n / a.of), f)}
-    <h4>By seat</h4>${donuts(rows(nm.seat), f)}
-    <p class="small">${esc(nm.reserved)} ${esc(nm.county)}</p>${srcLine(nm.source, 'Nomination dates')}
-    <h3>Who is registered to vote, ${r.y}</h3>
-    ${donuts([{label: 'Women', n: r.women, of: r.women + r.men}], 0)}
-    ${srcLine(r.source)}
-    <div class="empty" style="margin-top:12px">${esc(w.turnout)}</div>`;
+    ${chRows.length || el.length ? `<h3>${esc(w.chambersTitle || 'Where the chambers stand')}</h3>
+    ${donuts([...chRows, ...el], f)}
+    <p class="small">${[...ch.map(x => x.women.note ? `${esc(x.name)}: ${esc(x.women.note)}` : ''), ...el.map(x => esc(x.note || ''))].filter(Boolean).join(' ')}</p>
+    ${srcLine(srcs([R ? R.source : null, ...ch.map(x => x.women.source), ...el.map(x => x.source)]))}` : ''}
+    ${nm ? `<h3>${esc(nm.title || 'Who the parties nominate')}${badge(nm)}</h3>
+    ${nm.note ? `<p class="small">${esc(nm.note)}</p>` : ''}
+    ${nm.party ? `<h4>${esc(nm.partyTitle || 'By party')}</h4>${donuts(rows(nm.party).sort((a, b) => (b.pct ?? b.n / b.of) - (a.pct ?? a.n / a.of)), f)}` : ''}
+    ${nm.seat ? `<h4>${esc(nm.seatTitle || 'By seat')}</h4>${donuts(rows(nm.seat), f)}` : ''}
+    ${nm.reserved || nm.county ? `<p class="small">${esc([nm.reserved, nm.county].filter(Boolean).join(' '))}</p>` : ''}${srcLine(nm.source, nm.sourceLabel || 'Source')}` : ''}
+    ${r ? `<h3>${esc(r.title || `Who is registered to vote, ${r.y}`)}${badge(r)}</h3>
+    ${donuts([r.women != null ? {label: 'Women', n: r.women, of: r.women + r.men} : {label: 'Women', pct: r.pct}], 0)}
+    ${r.note ? `<p class="small">${esc(r.note)}</p>` : ''}${srcLine(r.source)}` : ''}
+    ${tu ? `<div class="empty" style="margin-top:12px">${esc(tu.text)}</div>${srcLine(tu.source)}` : ''}`;
 }
 function renderChambers(){
   const c = C(), ch = c.chambers.find(x => x.id === S.chamber[S.c]) || c.chambers[0];
@@ -1432,7 +1471,7 @@ function renderChambers(){
     <div class="legend">${ch.parties.map(p => `<div><i style="background:${party(p[0]).color}"></i>${esc(party(p[0]).short || party(p[0]).name)}<span class="num">${p[1]}</span></div>`).join('')}</div>
     ${srcLine(ch.source, 'Seats')}
     ${w ? `<div class="meter"><div class="lab"><b>${esc(w.label || 'Women')}</b><span class="num">${w.pct}%${w.n ? ' · ' + w.n + ' of ' + (w.of || ch.total) : ''}</span></div><div class="track"><i style="width:${w.pct}%;background:var(--accent)"></i></div>
-      <p class="small" style="margin:5px 0 0">${esc(w.note || '')}${badge(w)}</p>${srcLine(w.source)}${onPage('women') ? `<p class="small"><a href="${esc(hrefFor('women'))}" data-go="women">How far from one seat in three? Women on the ballot ›</a></p>` : ''}</div>` : `<div class="empty" style="margin-top:12px">Gender split not yet sourced for this chamber. It fills in from the candidate database once councillors are published to Wikidata.</div>`}
+      <p class="small" style="margin:5px 0 0">${esc(w.note || '')}${badge(w)}</p>${srcLine(w.source)}${onPage('women') ? `<p class="small"><a href="${esc(hrefFor('women'))}" data-go="women">${ruleWord() ? `How far from ${esc(ruleWord())}? ` : ''}Women on the ballot ›</a></p>` : ''}</div>` : `<div class="empty" style="margin-top:12px">Gender split not yet sourced for this chamber. It fills in from the candidate database once councillors are published to Wikidata.</div>`}
     ${ag ? `<div class="meter"><div class="lab"><b>${esc(ag.label)}</b><span class="num">${esc(ag.value)}</span></div>${ag.pct != null ? `<div class="track"><i style="width:${ag.pct}%;background:var(--warn)"></i></div>` : ''}
       <p class="small" style="margin:5px 0 0">${esc(ag.note || '')}${badge(ag)}</p>${srcLine(ag.source)}</div>` : `<div class="empty" style="margin-top:12px">Age data not yet sourced for this chamber. Dates of birth come from the candidate database (Wikidata property P569).</div>`}
     ${ch.note ? `<p class="small">${esc(ch.note)}</p>` : ''}`;
